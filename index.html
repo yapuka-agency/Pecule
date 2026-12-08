@@ -326,10 +326,24 @@ html[data-pal=corail]{--accent:#f4573f;--g1:#ff7a59;--g2:#d92d4a}
 html[data-pal=soleil]{--accent:#f59e0b;--g1:#ffb629;--g2:#ee6c0c}
 html[data-pal=chrome]{--accent:#2a2c30;--g1:#8a8f98;--g2:#101114}
 html[data-pal=chrome][data-theme=dark]{--accent:#c3c7ce;--g1:#6e737c;--g2:#141518}
-/* Noir chrome : les boutons pleins deviennent du métal noir poli */
-html[data-pal=chrome] :is(.btn:not(.ghost):not(.line):not(.danger),.cm.user,.chsend,.check.on i){background:linear-gradient(180deg,#70757e 0%,#2a2c30 46%,#0c0d0f 100%);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.08),0 4px 14px rgba(0,0,0,.22)}
-html[data-pal=chrome][data-theme=dark] :is(.btn:not(.ghost):not(.line):not(.danger),.cm.user,.chsend){border:1px solid rgba(255,255,255,.18)}
-html[data-pal=chrome][data-style=bento][data-theme=dark] .hero{background:linear-gradient(140deg,var(--g1),var(--g2))}
+/* Noir chrome : fond noir et contour en chrome poli */
+html[data-pal=chrome]{--chrome:linear-gradient(115deg,#ffffff 0%,#5c626b 18%,#f7f9fb 34%,#24272c 52%,#d9dde2 70%,#5f656e 86%,#f2f4f7 100%)}
+html:is([data-pal=chrome],[data-pal=iris]) :is(.btn:not(.ghost):not(.line):not(.danger),.cm.user,.chsend,.check.on i,.chip.on){
+  background:linear-gradient(180deg,#141518,#050506) padding-box,var(--chrome) border-box;border:2px solid transparent;color:#fff;
+  box-shadow:0 0 0 .5px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.10)}
+html:is([data-pal=chrome],[data-pal=iris]) .chip.on{color:#fff}
+html:is([data-pal=chrome],[data-pal=iris]) .tb-pills button.on,html:is([data-pal=chrome],[data-pal=iris]) .tb-pills button:not(.on):hover{
+  background:linear-gradient(180deg,#141518,#050506) padding-box,var(--chrome) border-box;border:1.5px solid transparent;color:#fff;opacity:1;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+html:is([data-pal=chrome],[data-pal=iris]) :is(.glowring,.btn.ghost[data-act=newrec],nav.tabs .chbtn,nav.tabs .chbtn:hover,.chfab){
+  background:linear-gradient(180deg,#141518,#050506) padding-box,var(--chrome) border-box;border:2px solid transparent;color:#fff;
+  box-shadow:0 0 0 .5px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.10)}
+html:is([data-pal=chrome],[data-pal=iris]) nav.tabs .chbtn:hover{filter:brightness(1.25)}
+html:is([data-pal=chrome],[data-pal=iris]) .glowring:after{background:rgba(255,255,255,.04)}
+@media (hover:hover){html:is([data-pal=chrome],[data-pal=iris]) .chip:not(.on):hover{background:linear-gradient(180deg,#141518,#050506) padding-box,var(--chrome) border-box;border-color:transparent;color:#fff}}
+/* Noir irisé : même rendu, contour aux reflets bleu → blanc → ambre */
+html[data-pal=iris]{--accent:#3d7be0;--g1:#6fa8ff;--g2:#141518;--chrome:linear-gradient(115deg,#1a2a48 0%,#6fa8ff 16%,#eaf3ff 30%,#ffd6a8 42%,#ff9a4a 54%,#2a1b10 66%,#7fb3ff 82%,#ffe2c2 100%)}
+html[data-pal=iris][data-theme=dark]{--accent:#7fb3ff;--g1:#6fa8ff;--g2:#141518}
+html:is([data-pal=chrome],[data-pal=iris])[data-style=bento][data-theme=dark] .hero{background:linear-gradient(140deg,var(--g1),var(--g2))}
 .pal[data-m=chrome].on{border-color:var(--accent)}
 html[data-pal]:not([data-pal=emeraude]){--accent-soft:color-mix(in srgb,var(--accent) 16%,#fff);--accent-text:color-mix(in srgb,var(--accent) 72%,#000)}
 html[data-pal][data-theme=dark]:not([data-pal=emeraude]){--accent-soft:color-mix(in srgb,var(--accent) 26%,#121418);--accent-text:color-mix(in srgb,var(--accent) 65%,#fff)}
@@ -629,6 +643,22 @@ html[data-theme=light] .mbadge.up span{color:#059669}html[data-theme=light] .mba
 @keyframes glowpulse{50%{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 10px 38px color-mix(in srgb,var(--accent) 70%,transparent)}}
 @media (prefers-reduced-motion:reduce){.glowring,.glowring::before{animation:none}}
 .acts>button:last-child:nth-child(odd){grid-column:1/-1}
+
+/* Écrans d'accueil et de connexion : texte clair sur les fonds sombres, même en mode clair */
+html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2]) .ob{--text:#f3f4f6;--muted:#b7bcc5;color:#f3f4f6}
+html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2]) .ob :is(.sub,label,.or,.tip){color:#c4c8cf}
+html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2]) .ob .btn.line{color:#f3f4f6;border-color:rgba(255,255,255,.25)}
+html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2]) .ob .seg{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14)}
+html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2]) .ob .seg button{color:#c4c8cf}
+html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2]) .ob .seg button.on{background:rgba(255,255,255,.92);color:#0b0c0f}
+html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2]) .ob .btn.ghost{background:rgba(255,255,255,.12);color:#f3f4f6;border:1px solid rgba(255,255,255,.18)}
+/* Pièce Pécule : rendu 3D Blender (WebP animé, un tour + pause) */
+.coin3d{width:130px;height:130px;margin:0 auto 18px}
+.ob>h1,.ob>.sub{text-align:center}
+.coin3d img{width:100%;height:100%;display:block;filter:drop-shadow(0 12px 22px rgba(0,0,0,.5))}
+.av.avimg{background:none;padding:0;overflow:hidden}.av.avimg img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.av.avbig{width:64px!important;height:64px!important;font-size:20px;flex:none;display:grid;place-items:center;border-radius:50%;font-weight:800;color:#fff;background:linear-gradient(140deg,var(--g1),var(--g2))}
+.av.avbig.avimg{background:none}
 </style>
 </head>
 <body>
@@ -1166,7 +1196,9 @@ async function onSignedIn(user){
   }catch(e){S=sanitize(local);UI.sync="err";}
   UI.authOpen=false;
   /* nouveau compte : on entre direct dans l'appli + tutoriel ; compte existant : pas de tutoriel */
-  if(!S.onboarded){if(UI.pendingName&&!S.name)S.name=UI.pendingName.trim();enterApp(!UI.hadRemote);}
+  {const md=user.user_metadata||{};const nm=(UI.pendingName||md.prenom||"").trim(),ag=parseInt(UI.pendingAge||md.age,10);
+   if(nm&&!S.name)S.name=nm;if(ag&&!S.age)S.age=ag;}
+  if(!S.onboarded){enterApp(!UI.hadRemote);}
   render(true);
 }
 async function pushRemote(){
@@ -1246,8 +1278,8 @@ function applyTheme(){const p=themePref(),dark=p==="dark"||(p==="auto"&&mqDark&&
   document.documentElement.dataset.theme=dark?"dark":"light";
   const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content=dark?"#0b0d10":(PALS.find(x=>x[0]===palPref())||PALS[0])[2];
   const b=$("#themebtn");if(b)b.querySelector("span").textContent=dark?"Mode clair":"Mode sombre",b.querySelector("i").textContent=dark?"☀️":"🌙";}
-const PALS=[["chrome","Noir chrome","linear-gradient(135deg,#f4f6f8 0%,#9a9fa7 35%,#101113 62%,#c9ccd1 100%)"],["emeraude","Émeraude","#0fb37f"],["ocean","Océan","#0ea5e9"],["indigo","Indigo","#5b5bf0"],["violet","Violet","#a855f7"],["rose","Rose","#ec4899"],["corail","Corail","#f4573f"],["soleil","Soleil","#f59e0b"]];
-function palPref(){try{return localStorage.getItem("pecule:pal")||"chrome"}catch(e){return"chrome"}}
+const PALS=[["iris","Noir irisé","linear-gradient(135deg,#0b0c0f 0%,#6fa8ff 30%,#f3f6ff 45%,#ff9a4a 60%,#0b0c0f 85%)"],["chrome","Noir chrome","linear-gradient(135deg,#f4f6f8 0%,#9a9fa7 35%,#101113 62%,#c9ccd1 100%)"],["emeraude","Émeraude","#0fb37f"],["ocean","Océan","#0ea5e9"],["indigo","Indigo","#5b5bf0"],["violet","Violet","#a855f7"],["rose","Rose","#ec4899"],["corail","Corail","#f4573f"],["soleil","Soleil","#f59e0b"]];
+function palPref(){try{return localStorage.getItem("pecule:pal")||"iris"}catch(e){return"iris"}}
 function applyPal(){document.documentElement.dataset.pal=palPref();}
 function setPal(p){try{localStorage.setItem("pecule:pal",p)}catch(e){}applyPal();applyTheme();render(true);}
 applyPal();
@@ -1296,11 +1328,14 @@ function doRender(force){
 }
 
 /* ---------- Auth ---------- */
+const COIN3D=`<div class="coin3d"><img src="piece.png" alt="Pécule" width="130" height="130"></div>`;
 function vAuth(){
   const m=UI.authMode;
-  return `<div class="ob"><div class="logo"><img src="${LOGO}" alt="Pécule"></div><h1>Pécule</h1><div class="sub">Ton argent, simple et clair. ${m==="signup"?"Crée ton compte pour retrouver tes données partout.":"Connecte-toi pour retrouver tes données."}</div>
+  return `<div class="ob">${COIN3D}<h1>Pécule</h1><div class="sub">Ton argent, simple et clair. ${m==="signup"?"Crée ton compte pour retrouver tes données partout.":"Connecte-toi pour retrouver tes données."}</div>
   <div class="seg"><button data-act="authmode" data-m="login" class="${m==="login"?"on":""}">Connexion</button><button data-act="authmode" data-m="signup" class="${m==="signup"?"on":""}">Créer un compte</button></div>
   <form id="authf" autocomplete="on">
+   ${m==="signup"?`<div class="grid2" style="gap:10px"><div class="field"><label>Prénom</label><input id="a_name" autocomplete="given-name" maxlength="30" required></div>
+   <div class="field"><label>Âge</label><input id="a_age" type="number" inputmode="numeric" min="15" max="120" required></div></div>`:""}
    <div class="field"><label>E-mail</label><input id="a_email" type="email" autocomplete="username" inputmode="email" required></div>
    <div class="field"><label>Mot de passe</label><input id="a_pw" type="password" autocomplete="${m==="signup"?"new-password":"current-password"}" minlength="6" required></div>
    <button class="btn" type="submit">${m==="signup"?"Créer mon compte":"Me connecter"}</button>
@@ -1313,10 +1348,15 @@ function vAuth(){
 async function doAuth(){
   const email=$("#a_email").value.trim(),pw=$("#a_pw").value,msg=$("#authmsg");
   if(!email||pw.length<6){msg.textContent="E-mail et mot de passe (6 caractères min.) requis.";return}
+  let prenom="",age=0;
+  if(UI.authMode==="signup"){prenom=$("#a_name").value.trim();age=parseInt($("#a_age").value,10);
+    if(!prenom){msg.textContent="Indique ton prénom.";return}
+    if(!(age>=15&&age<=120)){msg.textContent="Pécule est accessible à partir de 15 ans.";return}
+    UI.pendingName=prenom;UI.pendingAge=age;}
   msg.textContent="…";
   try{
     if(UI.authMode==="signup"){
-      const{data,error}=await sb.auth.signUp({email,password:pw,options:{emailRedirectTo:location.origin+location.pathname}});
+      const{data,error}=await sb.auth.signUp({email,password:pw,options:{emailRedirectTo:location.origin+location.pathname,data:{prenom,age}}});
       if(error)throw error;
       if(data.session)await onSignedIn(data.user);
       else{msg.innerHTML="📩 Compte créé ! Clique sur le lien reçu par e-mail, puis reviens te connecter.";UI.authMode="login";}
@@ -1335,9 +1375,8 @@ function authErr(e){const m=(e&&e.message||"").toLowerCase();
 
 /* ---------- Bienvenue ---------- */
 function vOnboard(){
-  return `<div class="ob"><div class="logo"><img src="${LOGO}" alt="Pécule"></div><h1>Bienvenue sur Pécule</h1>
+  return `<div class="ob">${COIN3D}<h1>Bienvenue sur Pécule</h1>
    <div class="sub">Ton argent, simple et clair : ce qui rentre, ce qui sort, ce que tu mets de côté.</div>
-   <div class="field"><label>Ton prénom</label><input id="w_name" value="${esc(UI.pendingName||S.name||"")}" placeholder="User" autocomplete="given-name" maxlength="30"></div>
    <button class="btn" data-act="wauth" data-m="signup">Créer mon compte</button>
    <button class="btn ghost" style="margin-top:10px" data-act="wauth" data-m="login">J'ai déjà un compte</button>
    ${UI.cloud?"":`<div class="or"><span>ou</span></div>
@@ -1415,8 +1454,10 @@ Object.assign(WALLS,{
  galaxie:{n:"Galaxie",make:()=>`<defs><radialGradient id="a" cx=".5" cy=".5" r=".8"><stop offset="0" stop-color="#1a0f3a"/><stop offset="1" stop-color="#05040c"/></radialGradient>${wBlur("b",80)}</defs><rect width="${WV}" height="${WH}" fill="url(#a)"/><g filter="url(#b)"><ellipse cx="700" cy="480" rx="420" ry="160" fill="#7c3aed" opacity=".6" transform="rotate(-18 700 480)"/><ellipse cx="900" cy="430" rx="300" ry="110" fill="#ec4899" opacity=".45" transform="rotate(-18 900 430)"/><ellipse cx="560" cy="560" rx="220" ry="90" fill="#38bdf8" opacity=".35" transform="rotate(-18 560 560)"/></g>${wStars(260,WH,5)}`},
  pastel:{n:"Pastel doux",make:()=>`<defs>${wBlur("b",120)}</defs><rect width="${WV}" height="${WH}" fill="#f5f0ff"/><g filter="url(#b)"><circle cx="300" cy="250" r="320" fill="#c4b5fd"/><circle cx="1300" cy="300" r="300" fill="#fbcfe8"/><circle cx="800" cy="850" r="360" fill="#a5f3fc"/><circle cx="1350" cy="900" r="220" fill="#fde68a"/></g>`},
  liquide:{n:"Métal liquide",img:"fond-liquide.jpg",mini:"fond-liquide-mini.jpg"},
- cannele:{n:"Verre cannelé",img:"fond-cannele-nuit.jpg",mini:"fond-cannele-nuit-mini.jpg"},
+ iris:{n:"Reflets irisés",img:"fond-iris.jpg",mini:"fond-iris-mini.jpg"},
  vagues:{n:"Vagues noires",img:"fond-vagues.jpg",mini:"fond-vagues-mini.jpg"},
+ house1:{n:"House 1",img:"fond-house1.jpg",mini:"fond-house1-mini.jpg"},
+ house2:{n:"House 2",img:"fond-house2.jpg",mini:"fond-house2-mini.jpg"},
  neon:{n:"Néon rétro",make:()=>`<defs>${wLg("a",["#12002b","#3b0a5c","#a01f6e"])}<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36e"/><stop offset="1" stop-color="#ff4fa1"/></linearGradient><clipPath id="c"><rect width="${WV}" height="600"/></clipPath></defs><rect width="${WV}" height="${WH}" fill="url(#a)"/>${wStars(70,400,9)}<g clip-path="url(#c)"><circle cx="800" cy="600" r="230" fill="url(#s)"/>${[470,510,545,575].map((y,i)=>`<rect x="500" y="${y}" width="600" height="${6+i*3}" fill="#3b0a5c"/>`).join("")}</g><rect y="600" width="${WV}" height="400" fill="#14002a"/>${Array.from({length:9},(_,i)=>`<line x1="0" y1="${600+(i+1)*(i+1)*5}" x2="${WV}" y2="${600+(i+1)*(i+1)*5}" stroke="#ff4fd8" stroke-width="2" opacity=".7"/>`).join("")}${Array.from({length:25},(_,i)=>`<line x1="800" y1="600" x2="${-1600+i*200}" y2="${WH}" stroke="#ff4fd8" stroke-width="2" opacity=".6"/>`).join("")}`}
 });
 const wCache={};
@@ -1450,10 +1491,10 @@ ${palm(1420,430,1)}${palm(1530,520,.75)}
 </svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
-function wallPref(){let v="";try{v=localStorage.getItem("pecule:wall")||""}catch(e){}return v==="photo"||v==="none"||WALLS[v]?v:"vagues"}
+function wallPref(){let v="";try{v=localStorage.getItem("pecule:wall")||""}catch(e){}return v==="photo"||v==="none"||WALLS[v]?v:"iris"}
 function wallPhoto(){try{return localStorage.getItem("pecule:wallimg")||""}catch(e){return""}}
 function applyWall(){
-  let p=wallPref();const el=$("#wall");if(p==="photo"&&!wallPhoto())p="vagues";
+  let p=wallPref();const el=$("#wall");if(p==="photo"&&!wallPhoto())p="iris";
   document.documentElement.dataset.wall=p;if(!el)return;
   el.style.backgroundImage=p==="none"?"none":p==="photo"?`url("${wallPhoto()}")`:wallSvg(p);
 }
@@ -1472,12 +1513,21 @@ function monthBadge(){
   const k=keyOffset(0),inc=sum(evts("inc").filter(e=>ymKey(e.d)===k),e=>e.a),exp=sum(rows("exp").filter(e=>ymKey(new Date(e.d))===k),e=>e.a),d=Math.round((inc-exp)*100)/100;
   return `<span class="mbadge ${d>=0?"up":"down"}" data-act="tab" data-t="inc" title="Ce mois-ci : entrées ${fmt(inc)} − dépenses ${fmt(exp)}"><span>${d>=0?"▲":"▼"} ${fmt(Math.abs(d))}</span></span>`;
 }
+/* Photo de profil : petite image JPEG gardée dans les données (synchronisée avec le compte) */
+function avatarHtml(cls,ini,style){return S.avatar?`<span class="${cls} avimg"${style?` style="${style}"`:""}><img src="${esc(S.avatar)}" alt=""></span>`:`<span class="${cls}"${style?` style="${style}"`:""}>${esc(ini)}</span>`}
+function loadAvatar(f){
+  if(!/^image\//.test(f.type)){toast("Choisis une image");return}
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
+    const N=192,c=document.createElement("canvas");c.width=c.height=N;const x=c.getContext("2d"),m=Math.min(im.width,im.height);
+    x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,N,N);
+    S.avatar=c.toDataURL("image/jpeg",.82);commit({force:true});toast("Photo de profil enregistrée ✅")};
+    im.onerror=()=>toast("Image illisible");im.src=r.result};r.readAsDataURL(f)}
 function topbar(){
   const n=(S.name||"").trim(),ini=n?n.slice(0,2).toUpperCase():"🙂";
   return `<header class="topbar"><div class="tb-left"><button class="tb-brand tb-wealth" data-act="tab" data-t="wealth" title="Voir mon patrimoine"><small>Patrimoine</small><b>${fmt(wealth().net)}${monthBadge()}</b></button></div>
    <nav class="tb-pills">${TABS.map(([t,l])=>`<button data-act="tab" data-t="${t}" class="${UI.tab===t?"on":""}">${l}</button>`).join("")}</nav>
    <div class="tb-right"><button class="saisir" data-act="saisir">＋ Saisir</button>
-   <button class="mechip" data-act="tab" data-t="me"><span class="av">${esc(ini)}</span><span><b>${esc(n||"Mon profil")}</b><small>${esc(syncLabel())}</small></span></button></div></header>`;
+   <button class="mechip" data-act="tab" data-t="me">${avatarHtml("av",ini)}<span><b>${esc(n||"Mon profil")}</b><small>${esc(syncLabel())}</small></span></button></div></header>`;
 }
 function sheetSaisir(){
   openSheet(`<h2>Que veux-tu noter ?</h2><div class="acts" style="margin-top:6px">
@@ -1776,13 +1826,32 @@ function vWealth(){
   const w=wealth(),h=S.wealthHist,liq=liquidity();
   let dl="";if(h.length>=2){const ref=new Date(Date.now()-30*864e5).toISOString().slice(0,10),old=(h.filter(x=>x.d<=ref).pop()||h[0]).v,dd=h[h.length-1].v-old;
     dl=`<div class="kd ${dd>=0?"good":"bad"}">${dd>=0?"▲":"▼"} ${fmt(Math.abs(dd))} <span>sur 30 jours</span></div>`}
+  /* épargne & intérêts : comptes « Livret / épargne », taux automatique si le livret est reconnu */
+  const LV=(S.settings.accounts||[]).filter(a=>a.t==="livret").map(a=>({a,b:Math.max(0,num(a.a)),...tauxOf(a)}));
+  const epa=sum(LV,x=>x.b),intY=sum(LV,x=>x.b*x.r/100),epaT=sum(LV.filter(x=>x.r),x=>x.b),tauxMoy=epaT?intY/epaT*100:0;
+  const q=quinzainesFaites(),acquis=intY*q/24,sansTaux=LV.filter(x=>!x.r);
+  const pct=v=>v.toLocaleString("fr-FR",{maximumFractionDigits:2})+" %";
+  const saveCard=`<div class="card"><div class="label">Épargne & intérêts</div>
+   ${LV.length?`<div class="kpi" style="margin:8px 0 4px"><div class="kn">${fmt(epa)}</div>
+    <div class="kside">Intérêts estimés : <b class="pos">+${fmt(intY)}</b> / an<br>déjà acquis en ${new Date().getFullYear()} ≈ <b>${fmt(acquis)}</b>${tauxMoy?` · taux moyen ${pct(tauxMoy)}`:""}</div></div>
+    <div class="list" style="margin-top:6px">${LV.map(x=>`<div class="it ed" data-act="editacc" data-id="${esc(x.a.id)}"><div class="emo">💰</div><div class="grow"><b>${esc(x.a.n)}</b><span>${x.r?`${pct(x.r)}${x.auto?` · auto (${esc(x.l.n)})`:""} · +${fmt(x.b*x.r/100)} / an`:x.l&&x.l.k==="pel"?"PEL : indique le taux de ton contrat":"Taux non reconnu · touche pour l'ajouter"}</span></div><div class="amt">${fmt(x.a.a)}</div></div>`).join("")}</div>
+    <div class="tip" style="margin-top:8px">Intérêts versés le 31 décembre. Calcul par quinzaines sur le solde actuel · ${TAUX_MAJ}.${sansTaux.length?" Ajoute le taux des livrets non reconnus.":""}</div>`
+   :`<div class="tip" style="margin-top:8px">Aucun compte d'épargne pour l'instant. Ajoute un compte de type « Livret / épargne » (Livret A, LDDS, LEP…) : le taux est trouvé tout seul.</div><button class="btn sm" data-act="newacc" style="margin-top:12px;width:auto">＋ Ajouter un livret</button>`}</div>`;
   /* répartition de ce que tu possèdes */
-  const parts={liq:Math.max(0,w.liq)};w.as.forEach(a=>{parts[a.c]=(parts[a.c]||0)+Math.max(0,num(a.a))});
+  const AC0=S.settings.accounts||[];
+  /* les comptes sont répartis par type : banque, épargne, espèces… */
+  const ACN={acc_banque:"Banque",acc_livret:"Épargne",acc_especes:"Espèces",acc_autre:"Autre"},ACC_COL={acc_banque:"#60a5fa",acc_livret:"#34d399",acc_especes:"#fbbf24",acc_autre:"#a78bfa"};
+  const parts={};
+  if(AC0.length){["acc_banque","acc_livret","acc_especes","acc_autre"].forEach(k=>parts[k]=0);}
+  if(AC0.length)AC0.forEach(a=>{const k="acc_"+(ACN["acc_"+a.t]?a.t:"autre");parts[k]=(parts[k]||0)+Math.max(0,num(a.a))});
+  else parts.liq=Math.max(0,w.liq);
+  w.as.forEach(a=>{parts[a.c]=(parts[a.c]||0)+Math.max(0,num(a.a))});
   const tot=Object.values(parts).reduce((x,y)=>x+y,0)||1;
-  const keys=Object.keys(parts).filter(k=>parts[k]>0).sort((a,b)=>parts[b]-parts[a]);
-  const nameOf=k=>k==="liq"?"Liquidités":wCat(k).n;
-  const stack=`<div class="stack">${keys.map(k=>`<i style="width:${parts[k]/tot*100}%;background:${WCOL[k]||"#cbd5e1"}" title="${esc(nameOf(k))}"></i>`).join("")}</div>
-   <div class="stl">${keys.map(k=>`<div><i style="background:${WCOL[k]||"#cbd5e1"}"></i><span>${esc(nameOf(k))}</span><b>${fmt(parts[k])}</b><em>${Math.round(parts[k]/tot*100)} %</em></div>`).join("")}</div>
+  const keys=Object.keys(parts).filter(k=>parts[k]>0||k.startsWith("acc_")).sort((a,b)=>parts[b]-parts[a]);
+  const nameOf=k=>k==="liq"?"Liquidités (estim.)":ACN[k]||wCat(k).n;
+  const colOf=k=>ACC_COL[k]||WCOL[k]||"#cbd5e1";
+  const stack=`<div class="stack">${keys.map(k=>`<i style="width:${parts[k]/tot*100}%;background:${colOf(k)}" title="${esc(nameOf(k))}"></i>`).join("")}</div>
+   <div class="stl">${keys.map(k=>`<div><i style="background:${colOf(k)}"></i><span>${esc(nameOf(k))}</span><b>${fmt(parts[k])}</b><em>${Math.round(parts[k]/tot*100)} %</em></div>`).join("")}</div>
    ${w.debts?`<div class="label" style="margin:18px 0 8px">Dettes face à ce que tu possèdes</div><div class="bar" style="height:12px"><i style="width:${Math.min(100,w.debts/Math.max(1,w.assets)*100)}%;background:var(--danger)"></i></div>
    <div class="row small muted" style="margin-top:6px"><span>Dettes ${fmt(w.debts)}</span><span>Possédé ${fmt(w.assets)}</span></div>`:""}`;
   const ratio=w.assets>0?Math.round(w.debts/w.assets*100):0;
@@ -1794,7 +1863,7 @@ function vWealth(){
    :`<div class="card empty">Crée tous les endroits où tu as de l'argent : Banque 1, Banque 2, Livret A, espèces…<br>Indique combien il y a dessus aujourd'hui : chaque dépense et chaque entrée mettra le solde à jour.<br><button class="btn sm" data-act="newacc" style="margin-top:12px">＋ Ajouter un compte</button></div>`}`;
   return header("Patrimoine","Ce que tu possèdes, moins ce que tu dois.")+`
   <div class="two">
-   <div class="card"><div class="row"><div class="label">Patrimoine net</div><button class="btn sm ghost" data-act="fixwealth">✏️ Corriger</button></div>
+   <div class="card"><div class="row"><div class="label">Patrimoine</div><button class="btn sm ghost" data-act="fixwealth">✏️ Corriger</button></div>
     <div class="kpi" style="margin:8px 0 4px"><div class="kn">${fmt(w.net)}</div>${dl}
     <div class="kside">Possédé : <b>${fmt(w.assets)}</b><br>Dettes : <b class="${w.debts?"neg":""}">${fmt(w.debts)}</b>${w.debts?` · ${ratio} % de ce que tu possèdes`:""}</div></div>
     ${h.length>=2?lineChart([{v:h.slice(-180).map(x=>x.v),col:"var(--accent)",fill:1}],Math.min(h.length,180),1):`<div class="tip">La courbe de ton patrimoine se dessine au fil des jours.</div>`}</div>
@@ -1804,6 +1873,20 @@ function vWealth(){
 }
 const ACT=[["banque","🏦","Banque"],["livret","💰","Livret / épargne"],["especes","💵","Espèces"],["autre","⋯","Autre"]];
 const accType=t=>{const c=ACT.find(x=>x[0]===t)||ACT[0];return{id:c[0],e:c[1],n:c[2]}};
+/* Taux réglementés (France) — à mettre à jour à chaque révision (prochaine : 1er février 2027) */
+const LIVRETS=[
+ {k:"lep",n:"LEP",r:2.5,re:/\blep\b|populaire/i},
+ {k:"ldds",n:"LDDS",r:1.7,re:/\bldds?\b|d[ée]veloppement durable/i},
+ {k:"jeune",n:"Livret Jeune",r:1.7,re:/jeune/i},
+ {k:"cel",n:"CEL",r:1.25,re:/\bcel\b|compte [ée]pargne logement/i},
+ {k:"pel",n:"PEL",r:null,re:/\bpel\b|plan [ée]pargne logement/i},
+ {k:"a",n:"Livret A",r:1.7,re:/livret\s*a\b|^\s*la\s*$/i}];
+const TAUX_MAJ="taux au 1er août 2026 · prochaine révision le 1er février 2027";
+function livretOf(a){return LIVRETS.find(l=>l.re.test(a.n||""))||null}
+/* taux utilisé : celui saisi à la main, sinon le taux réglementé reconnu au nom du compte */
+function tauxOf(a){if(num(a.r))return{r:num(a.r),auto:false};const l=livretOf(a);return l&&l.r?{r:l.r,auto:true,l}:{r:0,auto:false,l}}
+/* intérêts déjà acquis cette année (règle des quinzaines, solde supposé stable) */
+function quinzainesFaites(){const d=new Date();return d.getMonth()*2+(d.getDate()>15?1:0)}
 function sheetAccount(id){
   const a=id?accOf(id):{n:"",a:"",t:"banque"};if(!a)return;
   const mv=id?rows("exp").concat(rows("inc")).filter(e=>e.acc===id||(e.split||[]).some(p=>p.acc===id)).sort((x,y)=>y.d.localeCompare(x.d)).slice(0,6):[];
@@ -1811,12 +1894,13 @@ function sheetAccount(id){
    <div class="chips" id="ac_t">${ACT.map(c=>`<button class="chip ${c[0]===(a.t||"banque")?"on":""}" data-t="${c[0]}">${c[1]} ${c[2]}</button>`).join("")}</div>
    <div class="field"><label>Nom</label><input id="ac_n" value="${esc(a.n)}" maxlength="30" placeholder="Ex. Banque 1, Boursorama, Livret A, Espèces…" ${id?"":"autofocus"}></div>
    <div class="field"><label>Combien il y a dessus aujourd'hui (€)</label><input id="ac_a" class="bigin" inputmode="decimal" value="${esc(a.a)}" placeholder="0 €"></div>
+   <div class="field" id="ac_rw" style="${(a.t||"banque")==="livret"?"":"display:none"}"><label>Taux d'intérêt annuel (%) <span class="muted" style="font-weight:500">· laisse vide pour le taux automatique</span></label><input id="ac_r" inputmode="decimal" value="${esc(a.r||"")}" placeholder="Auto : Livret A, LDDS, LEP, Livret Jeune, CEL reconnus au nom"></div>
    <div class="tip" style="margin:-4px 0 12px">Ensuite, choisis ce compte quand tu notes une dépense ou une entrée : le solde se met à jour tout seul. Tu peux corriger le solde ici à tout moment.</div>
    <button class="btn" data-act="saveacc" data-id="${esc(id||"")}">Enregistrer</button>
    ${id?`<button class="btn danger" style="margin-top:10px" data-act="delacc" data-id="${esc(id)}">Supprimer ce compte</button>`:""}
    ${mv.length?`<div class="sec">Derniers mouvements</div><div class="list">${mv.map(e=>`<div class="it"><div class="emo">${e.k==="inc"?incOf(e.c).e:catOf(e.c).e}</div><div class="grow"><b>${esc(e.l||(e.k==="inc"?incOf(e.c).n:catOf(e.c).n))}</b><span>${new Date(e.d).toLocaleDateString("fr-FR")}</span></div><div class="amt ${e.k==="inc"?"pos":"neg"}">${e.k==="inc"?"+":"−"}${fmt(e.a)}</div></div>`).join("")}</div>`:""}`);
   sh.dataset.t=a.t||"banque";
-  $("#ac_t").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;sh.dataset.t=b.dataset.t;sh.querySelectorAll("#ac_t .chip").forEach(x=>x.classList.toggle("on",x===b))});
+  $("#ac_t").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;sh.dataset.t=b.dataset.t;sh.querySelectorAll("#ac_t .chip").forEach(x=>x.classList.toggle("on",x===b));$("#ac_rw").style.display=b.dataset.t==="livret"?"":"none"});
 }
 function sheetFixWealth(){
   const w=wealth(),A=S.settings.accounts,log=(S.adjLog||[]).slice(-5).reverse();
@@ -1872,13 +1956,17 @@ function vMe(){
     :`<div class="label">Connecté</div><div style="margin:6px 0;font-weight:700;word-break:break-all">${esc(UI.user.email)}</div><div class="tip" id="syncdot">${esc(syncLabel())}</div><button class="btn line" style="margin-top:12px" data-act="logout">Se déconnecter</button>`;
   const tp=themePref();
   return `<h1>Profil</h1><div class="sub">Chaque modif est enregistrée automatiquement.</div>
-  <div class="card"><div class="field" style="margin:0"><label>Prénom</label><input data-k="name" value="${esc(S.name)}" maxlength="30" autocomplete="given-name"></div></div>
+  <div class="card"><div class="field" style="margin:0"><label>Prénom</label><input data-k="name" value="${esc(S.name)}" maxlength="30" autocomplete="given-name"></div>
+   <div class="label" style="margin:16px 0 8px">Photo de profil</div>
+   <div class="row" style="justify-content:flex-start;gap:14px">${avatarHtml("av avbig",(S.name||"").trim().slice(0,2).toUpperCase()||"🙂")}
+    <label class="btn sm ghost" style="width:auto;cursor:pointer">${S.avatar?"Changer la photo":"Ajouter une photo"}<input type="file" accept="image/*" id="avf" hidden></label>
+    ${S.avatar?`<button class="btn sm line" style="width:auto" data-act="delavatar">Retirer</button>`:""}</div></div>
   <div class="card"><div class="label" style="margin-bottom:8px">Apparence</div><div class="seg" style="margin:0">${[["auto","Auto"],["light","☀️ Clair"],["dark","🌙 Sombre"]].map(x=>`<button data-act="theme" data-m="${x[0]}" class="${tp===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>
-   <div class="label" style="margin:14px 0 8px">Réglages</div><div class="chips" style="margin:0"><button class="chip ${stylePref()==="glass"&&palPref()==="chrome"&&wallPref()==="vagues"?"on":""}" data-act="autolook">✨ Auto</button></div>
-   <div class="tip" style="margin-top:6px">Auto remet Liquid glass, la couleur Noir chrome et le fond Vagues noires.</div>
+   <div class="label" style="margin:14px 0 8px">Réglages</div><div class="chips" style="margin:0"><button class="chip ${stylePref()==="glass"&&palPref()==="iris"&&wallPref()==="iris"?"on":""}" data-act="autolook">✨ Auto</button></div>
+   <div class="tip" style="margin-top:6px">Auto remet Liquid glass, la couleur Noir irisé et le fond Reflets irisés.</div>
    <div class="label" style="margin:14px 0 8px">Style</div><div class="chips" style="margin:0">${STYLES.map(x=>`<button class="chip ${stylePref()===x[0]?"on":""}" data-act="style" data-m="${x[0]}">${x[1]}</button>`).join("")}</div>
    <div class="label" style="margin:14px 0 8px">Couleur · froides → chaudes</div><div class="pals">${PALS.map(x=>`<button class="pal ${palPref()===x[0]?"on":""}" data-act="pal" data-m="${x[0]}" style="background:${x[2]}" aria-label="${x[1]}" title="${x[1]}"></button>`).join("")}</div>
-   <div class="label" style="margin:14px 0 8px">Fond d'écran <span class="muted" style="font-weight:500">(avec le style Liquid glass)</span></div><div class="chips wallchips" style="margin:0">${["vagues","cannele","liquide",...Object.keys(WALLS).filter(k=>!["liquide","cannele","vagues"].includes(k))].map(x=>`<button class="chip ${wallPref()===x?"on":""}" data-act="wall" data-m="${x}"><span class="sw" style="background-image:${(WALLS[x].mini?`url(${WALLS[x].mini})`:wallSvg(x)).replace(/"/g,"&quot;")}"></span>${WALLS[x].n}</button>`).join("")}<label class="chip ${wallPref()==="photo"?"on":""}">🖼️ Ma photo<input type="file" accept="image/*" id="wallf"></label><button class="chip ${wallPref()==="none"?"on":""}" data-act="wall" data-m="none">Aucun</button></div>
+   <div class="label" style="margin:14px 0 8px">Fond d'écran <span class="muted" style="font-weight:500">(avec le style Liquid glass)</span></div><div class="chips wallchips" style="margin:0">${["iris","vagues","liquide",...Object.keys(WALLS).filter(k=>!["liquide","iris","vagues"].includes(k))].map(x=>`<button class="chip ${wallPref()===x?"on":""}" data-act="wall" data-m="${x}"><span class="sw" style="background-image:${(WALLS[x].mini?`url(${WALLS[x].mini})`:wallSvg(x)).replace(/"/g,"&quot;")}"></span>${WALLS[x].n}</button>`).join("")}<label class="chip ${wallPref()==="photo"?"on":""}">🖼️ Ma photo<input type="file" accept="image/*" id="wallf"></label><button class="chip ${wallPref()==="none"?"on":""}" data-act="wall" data-m="none">Aucun</button></div>
    <div class="row" style="justify-content:flex-start;gap:4px;flex-wrap:wrap;padding-top:8px"><button class="link" data-act="tuto" data-i="0" style="padding:8px 10px 0 0">▶︎ Revoir le tutoriel</button><a class="link" href="confidentialite.html" target="_blank" style="padding:8px 10px 0 0;text-decoration:none">🔒 Confidentialité</a>${S.hideStart?`<button class="link" data-act="showstart" style="padding:8px 0 0">🚀 Réafficher « Bien démarrer »</button>`:""}</div></div>
   <div class="card">${acc}</div>
   <div class="card"><div class="label">⚡ Apple Pay → Pécule (iPhone)</div>
@@ -2105,7 +2193,7 @@ const TUTO=[
 ];
 /* tutoriel : étapes + personnalisation obligatoire à la fin ; pas de bouton « passer » */
 function tutoLook(){
-  const tp=themePref(),walls=["vagues","cannele","liquide",...Object.keys(WALLS).filter(k=>!["liquide","cannele","vagues"].includes(k))];
+  const tp=themePref(),walls=["iris","vagues","liquide",...Object.keys(WALLS).filter(k=>!["liquide","iris","vagues"].includes(k))];
   return `<div style="text-align:left">
    <div class="label" style="margin:0 0 8px">Apparence</div><div class="seg" style="margin:0">${[["auto","Auto"],["light","☀️ Clair"],["dark","🌙 Sombre"]].map(x=>`<button data-act="tpick" data-k="theme" data-m="${x[0]}" class="${tp===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>
    <div class="label" style="margin:14px 0 8px">Style</div><div class="chips" style="margin:0">${STYLES.map(x=>`<button class="chip ${stylePref()===x[0]?"on":""}" data-act="tpick" data-k="style" data-m="${x[0]}">${x[1]}</button>`).join("")}</div>
@@ -2221,6 +2309,7 @@ document.addEventListener("input",e=>{
 });
 document.addEventListener("change",e=>{const t=e.target;
   if(t.id==="wallf"&&t.files[0]){loadWallPhoto(t.files[0]);t.value="";return}
+  if(t.id==="avf"&&t.files[0]){const f=t.files[0];t.value="";loadAvatar(f);return}
   if(t.id==="importf"&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||!o.settings)throw 0;S=sanitize(o);commit({force:true});toast("Sauvegarde importée ✅")}catch(x){toast("Fichier invalide")}};r.readAsText(t.files[0]);t.value="";}
   else if(t.tagName==="SELECT"&&app.contains(t)){t.blur();render(true);}
 });
@@ -2268,15 +2357,16 @@ document.addEventListener("click",async e=>{
   case"delrec":{if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Appuie encore pour confirmer";return}
     S.recurring=S.recurring.filter(x=>x.id!==id);closeSheet();commit({force:true});toast("Programmation supprimée");return}
   case"close":return closeSheet();
+  case"delavatar":delete S.avatar;commit({force:true});return;
   case"tab":UI.tab=b.dataset.t;window.scrollTo(0,0);return render(true);
   case"authmode":UI.authMode=b.dataset.m;return render(true);
   case"skipauth":UI.authOpen=false;return render(true);
   case"gologin":UI.authOpen=true;UI.authMode="login";return render(true);
-  case"wauth":{UI.pendingName=($("#w_name")||{}).value||"";
+  case"wauth":{
     if(!UI.cloud&&CFG.supabaseUrl&&CFG.supabaseAnonKey){toast("Connexion au serveur…");await initCloud();}
     if(!UI.cloud){toast(CFG.supabaseUrl?"Serveur injoignable, vérifie ta connexion puis réessaie.":"Les comptes ne sont pas encore activés.");return}
     UI.authMode=b.dataset.m;UI.authOpen=true;return render(true)}
-  case"wguest":{S.name=(($("#w_name")||{}).value||"").trim();enterApp(true);return}
+  case"wguest":{enterApp(true);return}
   case"tuto":return sheetTuto(+b.dataset.i||0,b.dataset.i===undefined||b.dataset.i==="0"?false:undefined);
   case"tpick":{const k=b.dataset.k,m=b.dataset.m;if(k==="theme")setTheme(m);else if(k==="style")setStyle(m);else if(k==="pal")setPal(m);else setWall(m);return sheetTuto(TUTO.length)}
   case"tutoend":UI.lockSheet=false;UI.tutoForced=false;return closeSheet();
@@ -2344,7 +2434,7 @@ document.addEventListener("click",async e=>{
     if(to){S.moves.push({id:uid(),p:to,a:v,c,d:pickedDate(),l:l||incOf(c).n,acc});closeSheet();commit({force:true});toast(`+${fmt(v)} · ${S.pots.find(p=>p.id===to).n}`);return}
     const k=ensureMonth(),m=S.months[k];m.inc=(m.inc||[]).concat([newRow]);
     closeSheet();commit({force:true});toast(m.auto?`+${fmt(v)} noté`:`+${fmt(v)} · reste ${fmt(leftOf(m))}`);return}
-  case"autolook":{try{localStorage.setItem("pecule:style","glass");localStorage.setItem("pecule:pal","chrome");localStorage.setItem("pecule:wall","vagues")}catch(x){}
+  case"autolook":{try{localStorage.setItem("pecule:style","glass");localStorage.setItem("pecule:pal","iris");localStorage.setItem("pecule:wall","iris")}catch(x){}
     applyStyle();applyPal();applyTheme();applyWall();render(true);toast("Réglages auto ✅");return}
   case"style":return setStyle(b.dataset.m);
   case"wall":return setWall(b.dataset.m);
@@ -2361,6 +2451,7 @@ document.addEventListener("click",async e=>{
   case"editacc":return sheetAccount(id);
   case"saveacc":{const n=$("#ac_n").value.trim();if(!n){toast("Donne un nom au compte");return}
     const data={n,a:Math.round(num($("#ac_a").value)*100)/100,t:sh.dataset.t||"banque"};
+    if(data.t==="livret"){const r=num($("#ac_r").value);if(r<0||r>30){toast("Taux entre 0 et 30 %");return}data.r=r||0}
     if(id)Object.assign(accOf(id),data);else{const na=Object.assign({id:uid()},data);S.settings.accounts.push(na);if(!S.lastAcc)S.lastAcc=na.id}
     closeSheet();commit({force:true});toast("Compte enregistré ✅");return}
   case"delacc":{if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Appuie encore pour confirmer";return}
