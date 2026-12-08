@@ -1491,10 +1491,10 @@ ${palm(1420,430,1)}${palm(1530,520,.75)}
 </svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
-function wallPref(){let v="";try{v=localStorage.getItem("pecule:wall")||""}catch(e){}return v==="photo"||v==="none"||WALLS[v]?v:"iris"}
+function wallPref(){let v="";try{v=localStorage.getItem("pecule:wall")||""}catch(e){}return v==="photo"||v==="none"||WALLS[v]?v:"house2"}
 function wallPhoto(){try{return localStorage.getItem("pecule:wallimg")||""}catch(e){return""}}
 function applyWall(){
-  let p=wallPref();const el=$("#wall");if(p==="photo"&&!wallPhoto())p="iris";
+  let p=wallPref();const el=$("#wall");if(p==="photo"&&!wallPhoto())p="house2";
   document.documentElement.dataset.wall=p;if(!el)return;
   el.style.backgroundImage=p==="none"?"none":p==="photo"?`url("${wallPhoto()}")`:wallSvg(p);
 }
@@ -1962,11 +1962,11 @@ function vMe(){
     <label class="btn sm ghost" style="width:auto;cursor:pointer">${S.avatar?"Changer la photo":"Ajouter une photo"}<input type="file" accept="image/*" id="avf" hidden></label>
     ${S.avatar?`<button class="btn sm line" style="width:auto" data-act="delavatar">Retirer</button>`:""}</div></div>
   <div class="card"><div class="label" style="margin-bottom:8px">Apparence</div><div class="seg" style="margin:0">${[["auto","Auto"],["light","☀️ Clair"],["dark","🌙 Sombre"]].map(x=>`<button data-act="theme" data-m="${x[0]}" class="${tp===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>
-   <div class="label" style="margin:14px 0 8px">Réglages</div><div class="chips" style="margin:0"><button class="chip ${stylePref()==="glass"&&palPref()==="iris"&&wallPref()==="iris"?"on":""}" data-act="autolook">✨ Auto</button></div>
-   <div class="tip" style="margin-top:6px">Auto remet Liquid glass, la couleur Noir irisé et le fond Reflets irisés.</div>
+   <div class="label" style="margin:14px 0 8px">Réglages</div><div class="chips" style="margin:0"><button class="chip ${stylePref()==="glass"&&palPref()==="iris"&&wallPref()==="house2"?"on":""}" data-act="autolook">✨ Auto</button></div>
+   <div class="tip" style="margin-top:6px">Auto remet Liquid glass, la couleur Noir irisé et le fond House 2.</div>
    <div class="label" style="margin:14px 0 8px">Style</div><div class="chips" style="margin:0">${STYLES.map(x=>`<button class="chip ${stylePref()===x[0]?"on":""}" data-act="style" data-m="${x[0]}">${x[1]}</button>`).join("")}</div>
    <div class="label" style="margin:14px 0 8px">Couleur · froides → chaudes</div><div class="pals">${PALS.map(x=>`<button class="pal ${palPref()===x[0]?"on":""}" data-act="pal" data-m="${x[0]}" style="background:${x[2]}" aria-label="${x[1]}" title="${x[1]}"></button>`).join("")}</div>
-   <div class="label" style="margin:14px 0 8px">Fond d'écran <span class="muted" style="font-weight:500">(avec le style Liquid glass)</span></div><div class="chips wallchips" style="margin:0">${["iris","vagues","liquide",...Object.keys(WALLS).filter(k=>!["liquide","iris","vagues"].includes(k))].map(x=>`<button class="chip ${wallPref()===x?"on":""}" data-act="wall" data-m="${x}"><span class="sw" style="background-image:${(WALLS[x].mini?`url(${WALLS[x].mini})`:wallSvg(x)).replace(/"/g,"&quot;")}"></span>${WALLS[x].n}</button>`).join("")}<label class="chip ${wallPref()==="photo"?"on":""}">🖼️ Ma photo<input type="file" accept="image/*" id="wallf"></label><button class="chip ${wallPref()==="none"?"on":""}" data-act="wall" data-m="none">Aucun</button></div>
+   <div class="label" style="margin:14px 0 8px">Fond d'écran <span class="muted" style="font-weight:500">(avec le style Liquid glass)</span></div><div class="chips wallchips" style="margin:0">${["house2","iris","vagues","liquide",...Object.keys(WALLS).filter(k=>!["liquide","iris","vagues","house2"].includes(k))].map(x=>`<button class="chip ${wallPref()===x?"on":""}" data-act="wall" data-m="${x}"><span class="sw" style="background-image:${(WALLS[x].mini?`url(${WALLS[x].mini})`:wallSvg(x)).replace(/"/g,"&quot;")}"></span>${WALLS[x].n}</button>`).join("")}<label class="chip ${wallPref()==="photo"?"on":""}">🖼️ Ma photo<input type="file" accept="image/*" id="wallf"></label><button class="chip ${wallPref()==="none"?"on":""}" data-act="wall" data-m="none">Aucun</button></div>
    <div class="row" style="justify-content:flex-start;gap:4px;flex-wrap:wrap;padding-top:8px"><button class="link" data-act="tuto" data-i="0" style="padding:8px 10px 0 0">▶︎ Revoir le tutoriel</button><a class="link" href="confidentialite.html" target="_blank" style="padding:8px 10px 0 0;text-decoration:none">🔒 Confidentialité</a>${S.hideStart?`<button class="link" data-act="showstart" style="padding:8px 0 0">🚀 Réafficher « Bien démarrer »</button>`:""}</div></div>
   <div class="card">${acc}</div>
   <div class="card"><div class="label">⚡ Apple Pay → Pécule (iPhone)</div>
@@ -2193,7 +2193,7 @@ const TUTO=[
 ];
 /* tutoriel : étapes + personnalisation obligatoire à la fin ; pas de bouton « passer » */
 function tutoLook(){
-  const tp=themePref(),walls=["iris","vagues","liquide",...Object.keys(WALLS).filter(k=>!["liquide","iris","vagues"].includes(k))];
+  const tp=themePref(),walls=["house2","iris","vagues","liquide",...Object.keys(WALLS).filter(k=>!["liquide","iris","vagues","house2"].includes(k))];
   return `<div style="text-align:left">
    <div class="label" style="margin:0 0 8px">Apparence</div><div class="seg" style="margin:0">${[["auto","Auto"],["light","☀️ Clair"],["dark","🌙 Sombre"]].map(x=>`<button data-act="tpick" data-k="theme" data-m="${x[0]}" class="${tp===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>
    <div class="label" style="margin:14px 0 8px">Style</div><div class="chips" style="margin:0">${STYLES.map(x=>`<button class="chip ${stylePref()===x[0]?"on":""}" data-act="tpick" data-k="style" data-m="${x[0]}">${x[1]}</button>`).join("")}</div>
@@ -2434,7 +2434,7 @@ document.addEventListener("click",async e=>{
     if(to){S.moves.push({id:uid(),p:to,a:v,c,d:pickedDate(),l:l||incOf(c).n,acc});closeSheet();commit({force:true});toast(`+${fmt(v)} · ${S.pots.find(p=>p.id===to).n}`);return}
     const k=ensureMonth(),m=S.months[k];m.inc=(m.inc||[]).concat([newRow]);
     closeSheet();commit({force:true});toast(m.auto?`+${fmt(v)} noté`:`+${fmt(v)} · reste ${fmt(leftOf(m))}`);return}
-  case"autolook":{try{localStorage.setItem("pecule:style","glass");localStorage.setItem("pecule:pal","iris");localStorage.setItem("pecule:wall","iris")}catch(x){}
+  case"autolook":{try{localStorage.setItem("pecule:style","glass");localStorage.setItem("pecule:pal","iris");localStorage.setItem("pecule:wall","house2")}catch(x){}
     applyStyle();applyPal();applyTheme();applyWall();render(true);toast("Réglages auto ✅");return}
   case"style":return setStyle(b.dataset.m);
   case"wall":return setWall(b.dataset.m);
