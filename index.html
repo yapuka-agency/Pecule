@@ -332,14 +332,26 @@ html:is([data-pal=chrome],[data-pal=iris]) :is(.btn:not(.ghost):not(.line):not(.
   background:linear-gradient(180deg,#141518,#050506) padding-box,var(--chrome) border-box;border:2px solid transparent;color:#fff;
   box-shadow:0 0 0 .5px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.10)}
 html:is([data-pal=chrome],[data-pal=iris]) .chip.on{color:#fff}
-html:is([data-pal=chrome],[data-pal=iris]) .tb-pills button.on,html:is([data-pal=chrome],[data-pal=iris]) .tb-pills button:not(.on):hover{
-  background:linear-gradient(180deg,#141518,#050506) padding-box,var(--chrome) border-box;border:1.5px solid transparent;color:#fff;opacity:1;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+/* pastille de survol / sélection : noire à contour chrome pour Noir chrome / irisé, couleur douce ailleurs */
+html{--pfill:linear-gradient(var(--accent-soft),var(--accent-soft));--pring:linear-gradient(115deg,var(--g1),var(--g2));--ptext:var(--accent-text)}
+html:is([data-pal=chrome],[data-pal=iris]){--pfill:linear-gradient(180deg,#141518,#050506);--pring:var(--chrome);--ptext:#fff}
+/* Onglets du haut (toutes les couleurs) : la pastille noire à contour apparaît en fondu + zoom doux */
+html .tb-pills button{position:relative;isolation:isolate;background:none!important;border-color:transparent!important;box-shadow:none!important;
+  transition:color .35s ease,opacity .35s ease,transform .35s cubic-bezier(.22,1,.36,1)}
+html .tb-pills button::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;border:1.5px solid transparent;
+  background:var(--pfill) padding-box,var(--pring) border-box;box-shadow:0 4px 14px rgba(0,0,0,.25);
+  opacity:0;transform:scale(.86);transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+html .tb-pills button.on,html .tb-pills button:hover{color:var(--ptext);opacity:1}
+html .tb-pills button.on::before,html .tb-pills button:hover::before{opacity:1;transform:scale(1)}
+@media (hover:hover){html .tb-pills button:not(.on):hover{transform:scale(1.04)}}
+html .tb-pills button:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){html .tb-pills button,html .tb-pills button::before{transition:none}}
 html:is([data-pal=chrome],[data-pal=iris]) :is(.glowring,.btn.ghost[data-act=newrec],nav.tabs .chbtn,nav.tabs .chbtn:hover,.chfab){
   background:linear-gradient(180deg,#141518,#050506) padding-box,var(--chrome) border-box;border:2px solid transparent;color:#fff;
   box-shadow:0 0 0 .5px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.10)}
 html:is([data-pal=chrome],[data-pal=iris]) nav.tabs .chbtn:hover{filter:brightness(1.25)}
 html:is([data-pal=chrome],[data-pal=iris]) .glowring:after{background:rgba(255,255,255,.04)}
-@media (hover:hover){html:is([data-pal=chrome],[data-pal=iris]) .chip:not(.on):hover{background:linear-gradient(180deg,#141518,#050506) padding-box,var(--chrome) border-box;border-color:transparent;color:#fff}}
+
 /* Noir irisé : même rendu, contour aux reflets bleu → blanc → ambre */
 html[data-pal=iris]{--accent:#3d7be0;--g1:#6fa8ff;--g2:#141518;--chrome:linear-gradient(115deg,#1a2a48 0%,#6fa8ff 16%,#eaf3ff 30%,#ffd6a8 42%,#ff9a4a 54%,#2a1b10 66%,#7fb3ff 82%,#ffe2c2 100%)}
 html[data-pal=iris][data-theme=dark]{--accent:#7fb3ff;--g1:#6fa8ff;--g2:#141518}
@@ -659,6 +671,43 @@ html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide
 .av.avimg{background:none;padding:0;overflow:hidden}.av.avimg img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .av.avbig{width:64px!important;height:64px!important;font-size:20px;flex:none;display:grid;place-items:center;border-radius:50%;font-weight:800;color:#fff;background:linear-gradient(140deg,var(--g1),var(--g2))}
 .av.avbig.avimg{background:none}
+
+/* Survol fluide sur tous les boutons (toutes les couleurs) */
+@media (hover:hover){
+html :is(.chip:not(.on),.seg button:not(.on),.mseg button:not(.on),.btn.ghost,.btn.line,.acts button,.quick button,.saisir,.iconbtn,.ra){position:relative;isolation:isolate;transition:color .35s ease,transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
+html :is(.chip:not(.on),.seg button:not(.on),.mseg button:not(.on),.btn.ghost,.btn.line,.acts button,.quick button,.saisir,.iconbtn,.ra)::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;border:1.5px solid transparent;pointer-events:none;
+  background:var(--pfill) padding-box,var(--pring) border-box;box-shadow:0 4px 14px rgba(0,0,0,.25);
+  opacity:0;transform:scale(.86);transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+html :is(.chip:not(.on),.seg button:not(.on),.mseg button:not(.on),.btn.ghost,.btn.line,.acts button,.quick button,.saisir,.iconbtn,.ra):hover{color:var(--ptext)!important;transform:scale(1.04);box-shadow:none}
+html :is(.chip:not(.on),.seg button:not(.on),.mseg button:not(.on),.btn.ghost,.btn.line,.acts button,.quick button,.saisir,.iconbtn,.ra):hover::before{opacity:1;transform:scale(1)}
+html :is(.chip:not(.on),.seg button:not(.on),.mseg button:not(.on),.btn.ghost,.btn.line,.acts button,.quick button,.saisir,.iconbtn,.ra):hover :is(span,svg,i){color:var(--ptext)}
+html :is(.chip:not(.on),.seg button:not(.on),.mseg button:not(.on)):hover{background:inherit;border-color:transparent}
+html :is(.btn:not(.ghost):not(.line):not(.danger),.chip.on,nav.tabs .chbtn,.chfab){transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease,filter .35s ease}
+html :is(.btn:not(.ghost):not(.line):not(.danger)):hover{transform:scale(1.02);filter:brightness(1.15);box-shadow:0 0 0 .5px rgba(255,255,255,.12),0 10px 26px rgba(0,0,0,.35)}
+html :is(.btn,.chip,.seg button,.mseg button,.acts button,.quick button,.saisir,.iconbtn,.ra):active{transform:scale(.96)}
+}
+@media (prefers-reduced-motion:reduce){html :is(.chip:not(.on),.seg button:not(.on),.mseg button:not(.on),.btn.ghost,.btn.line,.acts button,.quick button,.saisir,.iconbtn,.ra),html :is(.chip:not(.on),.seg button:not(.on),.mseg button:not(.on),.btn.ghost,.btn.line,.acts button,.quick button,.saisir,.iconbtn,.ra)::before{transition:none}}
+html:is([data-pal=chrome],[data-pal=iris]) .btn.ghost[data-act=newrec]::before{display:none}
+@media (hover:hover){html:is([data-pal=chrome],[data-pal=iris]) .btn.ghost[data-act=newrec]:hover{transform:scale(1.02);filter:brightness(1.15);color:#fff!important}}
+
+/* ===== Téléphone : rien ne doit passer par-dessus le contenu ===== */
+@media (max-width:899px){
+  /* barre d'onglets du bas : opaque, libellés qui tiennent, zone sûre de l'iPhone */
+  html nav.tabs,html[data-style=glass]:not([data-wall=none]) nav.tabs{background:color-mix(in srgb,var(--solid,#fff) 94%,transparent)!important;-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);
+    border-top:1px solid var(--line);padding:6px 2px calc(env(safe-area-inset-bottom) + 6px)}
+  html[data-theme=dark] nav.tabs{background:rgba(14,15,19,.94)!important}
+  nav.tabs button{font-size:9.5px!important;letter-spacing:-.01em;gap:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 0!important}
+  nav.tabs svg{width:22px;height:22px}
+  /* le contenu s'arrête au-dessus de la barre du bas et du bouton de l'assistant */
+  main{padding-bottom:calc(env(safe-area-inset-bottom) + 150px)!important}
+  /* bouton de l'assistant : plus petit et collé au bord */
+  .chfab{width:48px!important;height:48px!important;right:12px!important;bottom:calc(env(safe-area-inset-bottom) + 74px)!important}
+  .chfab svg{width:22px!important;height:22px!important}
+  /* sous-titres lisibles sur le verre */
+  main .sub{color:color-mix(in srgb,var(--text) 72%,transparent)!important}
+  /* hauteur réelle de l'écran sur Safari (barre d'adresse) */
+  .ob{min-height:calc(100svh - 40px)}
+}
 </style>
 </head>
 <body>
