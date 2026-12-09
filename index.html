@@ -690,6 +690,12 @@ html :is(.btn,.chip,.seg button,.mseg button,.acts button,.quick button,.saisir,
 html:is([data-pal=chrome],[data-pal=iris]) .btn.ghost[data-act=newrec]::before{display:none}
 @media (hover:hover){html:is([data-pal=chrome],[data-pal=iris]) .btn.ghost[data-act=newrec]:hover{transform:scale(1.02);filter:brightness(1.15);color:#fff!important}}
 
+/* Téléphone : bouton Saisir rond, juste le +, même taille que la photo de profil */
+@media (max-width:899px){
+  .saisir{width:44px;height:44px;min-height:44px;padding:0!important;border-radius:50%;display:grid;place-items:center;flex:none}
+  .saisir .st{display:none}
+  .saisir .si{font-size:22px;line-height:1;font-weight:700}
+}
 /* ===== Téléphone : rien ne doit passer par-dessus le contenu ===== */
 @media (max-width:899px){
   /* barre d'onglets du bas : opaque, libellés qui tiennent, zone sûre de l'iPhone */
@@ -708,6 +714,23 @@ html:is([data-pal=chrome],[data-pal=iris]) .btn.ghost[data-act=newrec]::before{d
   /* hauteur réelle de l'écran sur Safari (barre d'adresse) */
   .ob{min-height:calc(100svh - 40px)}
 }
+
+/* Téléphone : barre d'onglets en pilule flottante, icônes seules, onglet actif dans un rond blanc (comme la barre de gauche) */
+@media (max-width:899px){
+  html nav.tabs,html[data-style=glass]:not([data-wall=none]) nav.tabs{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);
+    border-radius:34px;border:1px solid var(--glass-b);padding:7px 10px!important;justify-content:space-evenly;align-items:center;margin:0 auto;max-width:440px;
+    box-shadow:0 12px 34px rgba(0,0,0,.35)}
+  html[data-theme=dark] nav.tabs{background:rgba(12,13,17,.88)!important}
+  nav.tabs .brand,nav.tabs .side-foot,nav.tabs .chbtn{display:none!important}
+  nav.tabs button{font-size:0!important;line-height:0!important;gap:0!important;flex:none!important;width:46px;height:46px;border-radius:50%;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;padding:0!important;
+    color:var(--muted);transition:background .3s ease,color .3s ease,transform .25s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+  nav.tabs button svg{display:block;width:21px!important;height:21px!important;margin:0!important;flex:none}
+  nav.tabs button.on{background:#fff;color:#0f1419;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+  html[data-theme=light] nav.tabs button.on{background:#0f1419;color:#fff}
+  nav.tabs button:active{transform:scale(.92)}
+  .chfab{bottom:calc(env(safe-area-inset-bottom) + 84px)!important}
+}
+@media (max-width:360px){nav.tabs button{width:42px;height:42px}}
 </style>
 </head>
 <body>
@@ -1575,7 +1598,7 @@ function topbar(){
   const n=(S.name||"").trim(),ini=n?n.slice(0,2).toUpperCase():"🙂";
   return `<header class="topbar"><div class="tb-left"><button class="tb-brand tb-wealth" data-act="tab" data-t="wealth" title="Voir mon patrimoine"><small>Patrimoine</small><b>${fmt(wealth().net)}${monthBadge()}</b></button></div>
    <nav class="tb-pills">${TABS.map(([t,l])=>`<button data-act="tab" data-t="${t}" class="${UI.tab===t?"on":""}">${l}</button>`).join("")}</nav>
-   <div class="tb-right"><button class="saisir" data-act="saisir">＋ Saisir</button>
+   <div class="tb-right"><button class="saisir" data-act="saisir" aria-label="Saisir"><span class="si">＋</span><span class="st"> Saisir</span></button>
    <button class="mechip" data-act="tab" data-t="me">${avatarHtml("av",ini)}<span><b>${esc(n||"Mon profil")}</b><small>${esc(syncLabel())}</small></span></button></div></header>`;
 }
 function sheetSaisir(){
@@ -1663,7 +1686,7 @@ function flowCard(kind){
   const full=cumul(kind,p),cur=cut?full.slice(0,cut):full,prev=cumul(kind,pp);
   const tot=cur[cur.length-1]||0,prevRef=now?(prev[Math.min(cut,prev.length)-1]||0):(prev[prev.length-1]||0),d=tot-prevRef;
   const good=exp?d<=0:d>=0,col=exp?"#fb7185":"var(--accent)",grey="color-mix(in srgb,var(--text) 45%,transparent)";
-  const kd=tot||prevRef?`<div class="kd ${good?"good":"bad"}">${d>0?"▲":"▼"} ${fmt(Math.abs(d))} <span>vs ${esc(perLabel(pp).toLowerCase())}${now?" au même jour":""}</span></div>`:"";
+  const kd=tot||prevRef?`<div class="kd ${good?"good":"bad"}">${d>0?"▲":"▼"} ${fmt(Math.abs(d))} <span>vs ${esc(perLabel(pp).toLowerCase())}</span></div>`:"";
   let side="";
   if(exp){const k=activeKey(),m=k&&S.months[k];
     {const n=p.mode==="year"?(now?t.getMonth()+1:12):cur.length;side=`≈ ${fmt(tot/Math.max(1,n))} / ${p.mode==="year"?"mois":"jour"}`}}
@@ -1717,7 +1740,7 @@ function vHome(){
   /* reste à dépenser */
   let side="";
   /* reste à dépenser retiré */
-  const kd=prevSame||curT?`<div class="kd ${diff>0?"bad":"good"}">${diff>0?"▲":"▼"} ${fmt(Math.abs(diff))} <span>vs ${nmP.toLowerCase()} au ${day}</span></div>`:"";
+  const kd=prevSame||curT?`<div class="kd ${diff>0?"bad":"good"}">${diff>0?"▲":"▼"} ${fmt(Math.abs(diff))} <span>vs ${nmP.toLowerCase()}</span></div>`:"";
   const cardMonth=`<div class="card s7"><div class="ch"><div><h3 class="ct">Ce mois-ci</h3><div class="cs">Dépenses cumulées jour par jour, comparées au mois précédent</div></div><button class="ra" data-act="tab" data-t="spend" aria-label="Voir les dépenses">↗</button></div>
    <div class="kpi"><div class="kn">${fmt(curT)}</div>${kd}${side}</div>
    ${lineChart([{v:cur,col:"var(--accent)",fill:1},{v:prev,col:"color-mix(in srgb,var(--text) 45%,transparent)"}],Math.max(prev.length,new Date(now.getFullYear(),now.getMonth()+1,0).getDate()))}
@@ -1795,7 +1818,7 @@ function shiftPer(d){const p=per();if(p.mode==="year")p.y+=d;else if(p.mode==="m
 function rows(kind){const r=[];Object.keys(S.months).forEach(k=>(S.months[k][kind]||[]).forEach(e=>{if(!e.carry&&e.d)r.push(Object.assign({k:kind,mk:k},e))}));return r}
 function cmpTxt(cur,prev,lowerIsGood){
   if(prev==null)return"";const d=cur-prev;if(!prev&&!cur)return"";
-  const good=lowerIsGood?d<=0:d>=0;return `<div class="kd ${good?"good":"bad"}">${d>0?"▲":"▼"} ${fmt(Math.abs(d))} <span>vs ${esc(perLabel(perPrev()).toLowerCase())}${perIsNow()?" au même jour":""}</span></div>`;
+  const good=lowerIsGood?d<=0:d>=0;return `<div class="kd ${good?"good":"bad"}">${d>0?"▲":"▼"} ${fmt(Math.abs(d))} <span>vs ${esc(perLabel(perPrev()).toLowerCase())}</span></div>`;
 }
 function grouped(list,p){
   if(!list.length)return"";
