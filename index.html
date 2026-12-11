@@ -328,13 +328,13 @@ html[data-pal=chrome]{--accent:#2a2c30;--g1:#8a8f98;--g2:#101114}
 html[data-pal=chrome][data-theme=dark]{--accent:#c3c7ce;--g1:#6e737c;--g2:#141518}
 /* Noir chrome : fond noir et contour en chrome poli */
 html[data-pal=chrome]{--chrome:linear-gradient(115deg,#ffffff 0%,#5c626b 18%,#f7f9fb 34%,#24272c 52%,#d9dde2 70%,#5f656e 86%,#f2f4f7 100%)}
-html:is([data-pal=chrome],[data-pal=iris]) :is(.btn:not(.ghost):not(.line):not(.danger),.cm.user,.chsend,.check.on i,.chip.on){
+html:is([data-pal=chrome],[data-pal=iris],[data-pal=fusion]) :is(.btn:not(.ghost):not(.line):not(.danger),.cm.user,.chsend,.check.on i,.chip.on){
   background:linear-gradient(180deg,#141518,#050506) padding-box,var(--chrome) border-box;border:2px solid transparent;color:#fff;
   box-shadow:0 0 0 .5px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.10)}
-html:is([data-pal=chrome],[data-pal=iris]) .chip.on{color:#fff}
+html:is([data-pal=chrome],[data-pal=iris],[data-pal=fusion]) .chip.on{color:#fff}
 /* pastille de survol / sélection : noire à contour chrome pour Noir chrome / irisé, couleur douce ailleurs */
 html{--pfill:linear-gradient(var(--accent-soft),var(--accent-soft));--pring:linear-gradient(115deg,var(--g1),var(--g2));--ptext:var(--accent-text)}
-html:is([data-pal=chrome],[data-pal=iris]){--pfill:linear-gradient(180deg,#141518,#050506);--pring:var(--chrome);--ptext:#fff}
+html:is([data-pal=chrome],[data-pal=iris],[data-pal=fusion]){--pfill:linear-gradient(180deg,#141518,#050506);--pring:var(--chrome);--ptext:#fff}
 /* Onglets du haut (toutes les couleurs) : la pastille noire à contour apparaît en fondu + zoom doux */
 html .tb-pills button{position:relative;isolation:isolate;background:none!important;border-color:transparent!important;box-shadow:none!important;
   transition:color .35s ease,opacity .35s ease,transform .35s cubic-bezier(.22,1,.36,1)}
@@ -346,16 +346,18 @@ html .tb-pills button.on::before,html .tb-pills button:hover::before{opacity:1;t
 @media (hover:hover){html .tb-pills button:not(.on):hover{transform:scale(1.04)}}
 html .tb-pills button:active{transform:scale(.96)}
 @media (prefers-reduced-motion:reduce){html .tb-pills button,html .tb-pills button::before{transition:none}}
-html:is([data-pal=chrome],[data-pal=iris]) :is(.glowring,.btn.ghost[data-act=newrec],nav.tabs .chbtn,nav.tabs .chbtn:hover,.chfab){
+html:is([data-pal=chrome],[data-pal=iris],[data-pal=fusion]) :is(.glowring,.btn.ghost[data-act=newrec],nav.tabs .chbtn,nav.tabs .chbtn:hover,.chfab){
   background:linear-gradient(180deg,#141518,#050506) padding-box,var(--chrome) border-box;border:2px solid transparent;color:#fff;
   box-shadow:0 0 0 .5px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.10)}
-html:is([data-pal=chrome],[data-pal=iris]) nav.tabs .chbtn:hover{filter:brightness(1.25)}
-html:is([data-pal=chrome],[data-pal=iris]) .glowring:after{background:rgba(255,255,255,.04)}
+html:is([data-pal=chrome],[data-pal=iris],[data-pal=fusion]) nav.tabs .chbtn:hover{filter:brightness(1.25)}
+html:is([data-pal=chrome],[data-pal=iris],[data-pal=fusion]) .glowring:after{background:rgba(255,255,255,.04)}
 
 /* Noir irisé : même rendu, contour aux reflets bleu → blanc → ambre */
+html[data-pal=fusion]{--accent:#ff7a2e;--g1:#ff9a3c;--g2:#141518;--chrome:linear-gradient(to top right,#2bd4d9 0%,#2bd4d9 8%,#33363c 32%,#33363c 68%,#ff8a2e 92%,#ff8a2e 100%)}
+html[data-pal=fusion][data-theme=dark]{--accent:#ffa04d;--g1:#ff9a3c;--g2:#141518}
 html[data-pal=iris]{--accent:#3d7be0;--g1:#6fa8ff;--g2:#141518;--chrome:linear-gradient(115deg,#1a2a48 0%,#6fa8ff 16%,#eaf3ff 30%,#ffd6a8 42%,#ff9a4a 54%,#2a1b10 66%,#7fb3ff 82%,#ffe2c2 100%)}
 html[data-pal=iris][data-theme=dark]{--accent:#7fb3ff;--g1:#6fa8ff;--g2:#141518}
-html:is([data-pal=chrome],[data-pal=iris])[data-style=bento][data-theme=dark] .hero{background:linear-gradient(140deg,var(--g1),var(--g2))}
+html:is([data-pal=chrome],[data-pal=iris],[data-pal=fusion])[data-style=bento][data-theme=dark] .hero{background:linear-gradient(140deg,var(--g1),var(--g2))}
 .pal[data-m=chrome].on{border-color:var(--accent)}
 html[data-pal]:not([data-pal=emeraude]){--accent-soft:color-mix(in srgb,var(--accent) 16%,#fff);--accent-text:color-mix(in srgb,var(--accent) 72%,#000)}
 html[data-pal][data-theme=dark]:not([data-pal=emeraude]){--accent-soft:color-mix(in srgb,var(--accent) 26%,#121418);--accent-text:color-mix(in srgb,var(--accent) 65%,#fff)}
@@ -657,13 +659,13 @@ html[data-theme=light] .mbadge.up span{color:#059669}html[data-theme=light] .mba
 .acts>button:last-child:nth-child(odd){grid-column:1/-1}
 
 /* Écrans d'accueil et de connexion : texte clair sur les fonds sombres, même en mode clair */
-html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2]) .ob{--text:#f3f4f6;--muted:#b7bcc5;color:#f3f4f6}
-html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2]) .ob :is(.sub,label,.or,.tip){color:#c4c8cf}
-html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2]) .ob .btn.line{color:#f3f4f6;border-color:rgba(255,255,255,.25)}
-html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2]) .ob .seg{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14)}
-html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2]) .ob .seg button{color:#c4c8cf}
-html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2]) .ob .seg button.on{background:rgba(255,255,255,.92);color:#0b0c0f}
-html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2]) .ob .btn.ghost{background:rgba(255,255,255,.12);color:#f3f4f6;border:1px solid rgba(255,255,255,.18)}
+html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2],[data-wall=verre]) .ob{--text:#f3f4f6;--muted:#b7bcc5;color:#f3f4f6}
+html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2],[data-wall=verre]) .ob :is(.sub,label,.or,.tip){color:#c4c8cf}
+html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2],[data-wall=verre]) .ob .btn.line{color:#f3f4f6;border-color:rgba(255,255,255,.25)}
+html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2],[data-wall=verre]) .ob .seg{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14)}
+html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2],[data-wall=verre]) .ob .seg button{color:#c4c8cf}
+html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2],[data-wall=verre]) .ob .seg button.on{background:rgba(255,255,255,.92);color:#0b0c0f}
+html[data-style=glass]:is([data-wall=iris],[data-wall=vagues],[data-wall=liquide],[data-wall=nuit],[data-wall=aurore],[data-wall=galaxie],[data-wall=neon],[data-wall=crepuscule],[data-wall=house1],[data-wall=house2],[data-wall=verre]) .ob .btn.ghost{background:rgba(255,255,255,.12);color:#f3f4f6;border:1px solid rgba(255,255,255,.18)}
 /* Pièce Pécule : rendu 3D Blender (WebP animé, un tour + pause) */
 .coin3d{width:130px;height:130px;margin:0 auto 18px}
 .ob>h1,.ob>.sub{text-align:center}
@@ -687,8 +689,8 @@ html :is(.btn:not(.ghost):not(.line):not(.danger)):hover{transform:scale(1.02);f
 html :is(.btn,.chip,.seg button,.mseg button,.acts button,.quick button,.saisir,.iconbtn,.ra):active{transform:scale(.96)}
 }
 @media (prefers-reduced-motion:reduce){html :is(.chip:not(.on),.seg button:not(.on),.mseg button:not(.on),.btn.ghost,.btn.line,.acts button,.quick button,.saisir,.iconbtn,.ra),html :is(.chip:not(.on),.seg button:not(.on),.mseg button:not(.on),.btn.ghost,.btn.line,.acts button,.quick button,.saisir,.iconbtn,.ra)::before{transition:none}}
-html:is([data-pal=chrome],[data-pal=iris]) .btn.ghost[data-act=newrec]::before{display:none}
-@media (hover:hover){html:is([data-pal=chrome],[data-pal=iris]) .btn.ghost[data-act=newrec]:hover{transform:scale(1.02);filter:brightness(1.15);color:#fff!important}}
+html:is([data-pal=chrome],[data-pal=iris],[data-pal=fusion]) .btn.ghost[data-act=newrec]::before{display:none}
+@media (hover:hover){html:is([data-pal=chrome],[data-pal=iris],[data-pal=fusion]) .btn.ghost[data-act=newrec]:hover{transform:scale(1.02);filter:brightness(1.15);color:#fff!important}}
 
 /* Téléphone : bouton Saisir rond, juste le +, même taille que la photo de profil */
 @media (max-width:899px){
@@ -1350,8 +1352,8 @@ function applyTheme(){const p=themePref(),dark=p==="dark"||(p==="auto"&&mqDark&&
   document.documentElement.dataset.theme=dark?"dark":"light";
   const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.content=dark?"#0b0d10":(PALS.find(x=>x[0]===palPref())||PALS[0])[2];
   const b=$("#themebtn");if(b)b.querySelector("span").textContent=dark?"Mode clair":"Mode sombre",b.querySelector("i").textContent=dark?"☀️":"🌙";}
-const PALS=[["iris","Noir irisé","linear-gradient(135deg,#0b0c0f 0%,#6fa8ff 30%,#f3f6ff 45%,#ff9a4a 60%,#0b0c0f 85%)"],["chrome","Noir chrome","linear-gradient(135deg,#f4f6f8 0%,#9a9fa7 35%,#101113 62%,#c9ccd1 100%)"],["emeraude","Émeraude","#0fb37f"],["ocean","Océan","#0ea5e9"],["indigo","Indigo","#5b5bf0"],["violet","Violet","#a855f7"],["rose","Rose","#ec4899"],["corail","Corail","#f4573f"],["soleil","Soleil","#f59e0b"]];
-function palPref(){try{return localStorage.getItem("pecule:pal")||"iris"}catch(e){return"iris"}}
+const PALS=[["fusion","Verre en fusion","radial-gradient(circle at 42% 50%,#ffb347 0 16%,#ff5a1f 26%,#0b0b0e 46%),linear-gradient(135deg,#0b0b0e,#2bd4d9 55%,#0b0b0e)"],["iris","Noir irisé","linear-gradient(135deg,#0b0c0f 0%,#6fa8ff 30%,#f3f6ff 45%,#ff9a4a 60%,#0b0c0f 85%)"],["chrome","Noir chrome","linear-gradient(135deg,#f4f6f8 0%,#9a9fa7 35%,#101113 62%,#c9ccd1 100%)"],["emeraude","Émeraude","#0fb37f"],["ocean","Océan","#0ea5e9"],["indigo","Indigo","#5b5bf0"],["violet","Violet","#a855f7"],["rose","Rose","#ec4899"],["corail","Corail","#f4573f"],["soleil","Soleil","#f59e0b"]];
+function palPref(){try{return localStorage.getItem("pecule:pal")||"fusion"}catch(e){return"fusion"}}
 function applyPal(){document.documentElement.dataset.pal=palPref();}
 function setPal(p){try{localStorage.setItem("pecule:pal",p)}catch(e){}applyPal();applyTheme();render(true);}
 applyPal();
@@ -1530,6 +1532,7 @@ Object.assign(WALLS,{
  vagues:{n:"Vagues noires",img:"fond-vagues.jpg",mini:"fond-vagues-mini.jpg"},
  house1:{n:"House 1",img:"fond-house1.jpg",mini:"fond-house1-mini.jpg"},
  house2:{n:"House 2",img:"fond-house2.jpg",mini:"fond-house2-mini.jpg"},
+ verre:{n:"Verre en fusion",img:"fond-verre.jpg",mini:"fond-verre-mini.jpg"},
  neon:{n:"Néon rétro",make:()=>`<defs>${wLg("a",["#12002b","#3b0a5c","#a01f6e"])}<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd36e"/><stop offset="1" stop-color="#ff4fa1"/></linearGradient><clipPath id="c"><rect width="${WV}" height="600"/></clipPath></defs><rect width="${WV}" height="${WH}" fill="url(#a)"/>${wStars(70,400,9)}<g clip-path="url(#c)"><circle cx="800" cy="600" r="230" fill="url(#s)"/>${[470,510,545,575].map((y,i)=>`<rect x="500" y="${y}" width="600" height="${6+i*3}" fill="#3b0a5c"/>`).join("")}</g><rect y="600" width="${WV}" height="400" fill="#14002a"/>${Array.from({length:9},(_,i)=>`<line x1="0" y1="${600+(i+1)*(i+1)*5}" x2="${WV}" y2="${600+(i+1)*(i+1)*5}" stroke="#ff4fd8" stroke-width="2" opacity=".7"/>`).join("")}${Array.from({length:25},(_,i)=>`<line x1="800" y1="600" x2="${-1600+i*200}" y2="${WH}" stroke="#ff4fd8" stroke-width="2" opacity=".6"/>`).join("")}`}
 });
 const wCache={};
@@ -1563,10 +1566,10 @@ ${palm(1420,430,1)}${palm(1530,520,.75)}
 </svg>`;
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
-function wallPref(){let v="";try{v=localStorage.getItem("pecule:wall")||""}catch(e){}return v==="photo"||v==="none"||WALLS[v]?v:"house2"}
+function wallPref(){let v="";try{v=localStorage.getItem("pecule:wall")||""}catch(e){}return v==="photo"||v==="none"||WALLS[v]?v:"verre"}
 function wallPhoto(){try{return localStorage.getItem("pecule:wallimg")||""}catch(e){return""}}
 function applyWall(){
-  let p=wallPref();const el=$("#wall");if(p==="photo"&&!wallPhoto())p="house2";
+  let p=wallPref();const el=$("#wall");if(p==="photo"&&!wallPhoto())p="verre";
   document.documentElement.dataset.wall=p;if(!el)return;
   el.style.backgroundImage=p==="none"?"none":p==="photo"?`url("${wallPhoto()}")`:wallSvg(p);
 }
@@ -2034,11 +2037,11 @@ function vMe(){
     <label class="btn sm ghost" style="width:auto;cursor:pointer">${S.avatar?"Changer la photo":"Ajouter une photo"}<input type="file" accept="image/*" id="avf" hidden></label>
     ${S.avatar?`<button class="btn sm line" style="width:auto" data-act="delavatar">Retirer</button>`:""}</div></div>
   <div class="card"><div class="label" style="margin-bottom:8px">Apparence</div><div class="seg" style="margin:0">${[["auto","Auto"],["light","☀️ Clair"],["dark","🌙 Sombre"]].map(x=>`<button data-act="theme" data-m="${x[0]}" class="${tp===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>
-   <div class="label" style="margin:14px 0 8px">Réglages</div><div class="chips" style="margin:0"><button class="chip ${stylePref()==="glass"&&palPref()==="iris"&&wallPref()==="house2"?"on":""}" data-act="autolook">✨ Auto</button></div>
-   <div class="tip" style="margin-top:6px">Auto remet Liquid glass, la couleur Noir irisé et le fond House 2.</div>
+   <div class="label" style="margin:14px 0 8px">Réglages</div><div class="chips" style="margin:0"><button class="chip ${stylePref()==="glass"&&palPref()==="fusion"&&wallPref()==="verre"?"on":""}" data-act="autolook">✨ Auto</button></div>
+   <div class="tip" style="margin-top:6px">Auto remet Liquid glass, la couleur Verre en fusion et le fond Verre en fusion.</div>
    <div class="label" style="margin:14px 0 8px">Style</div><div class="chips" style="margin:0">${STYLES.map(x=>`<button class="chip ${stylePref()===x[0]?"on":""}" data-act="style" data-m="${x[0]}">${x[1]}</button>`).join("")}</div>
    <div class="label" style="margin:14px 0 8px">Couleur · froides → chaudes</div><div class="pals">${PALS.map(x=>`<button class="pal ${palPref()===x[0]?"on":""}" data-act="pal" data-m="${x[0]}" style="background:${x[2]}" aria-label="${x[1]}" title="${x[1]}"></button>`).join("")}</div>
-   <div class="label" style="margin:14px 0 8px">Fond d'écran <span class="muted" style="font-weight:500">(avec le style Liquid glass)</span></div><div class="chips wallchips" style="margin:0">${["house2","iris","vagues","liquide",...Object.keys(WALLS).filter(k=>!["liquide","iris","vagues","house2"].includes(k))].map(x=>`<button class="chip ${wallPref()===x?"on":""}" data-act="wall" data-m="${x}"><span class="sw" style="background-image:${(WALLS[x].mini?`url(${WALLS[x].mini})`:wallSvg(x)).replace(/"/g,"&quot;")}"></span>${WALLS[x].n}</button>`).join("")}<label class="chip ${wallPref()==="photo"?"on":""}">🖼️ Ma photo<input type="file" accept="image/*" id="wallf"></label><button class="chip ${wallPref()==="none"?"on":""}" data-act="wall" data-m="none">Aucun</button></div>
+   <div class="label" style="margin:14px 0 8px">Fond d'écran <span class="muted" style="font-weight:500">(avec le style Liquid glass)</span></div><div class="chips wallchips" style="margin:0">${["verre","house2","iris","vagues","liquide",...Object.keys(WALLS).filter(k=>!["liquide","iris","vagues","house2","verre"].includes(k))].map(x=>`<button class="chip ${wallPref()===x?"on":""}" data-act="wall" data-m="${x}"><span class="sw" style="background-image:${(WALLS[x].mini?`url(${WALLS[x].mini})`:wallSvg(x)).replace(/"/g,"&quot;")}"></span>${WALLS[x].n}</button>`).join("")}<label class="chip ${wallPref()==="photo"?"on":""}">🖼️ Ma photo<input type="file" accept="image/*" id="wallf"></label><button class="chip ${wallPref()==="none"?"on":""}" data-act="wall" data-m="none">Aucun</button></div>
    <div class="row" style="justify-content:flex-start;gap:4px;flex-wrap:wrap;padding-top:8px"><button class="link" data-act="tuto" data-i="0" style="padding:8px 10px 0 0">▶︎ Revoir le tutoriel</button><a class="link" href="confidentialite.html" target="_blank" style="padding:8px 10px 0 0;text-decoration:none">🔒 Confidentialité</a>${S.hideStart?`<button class="link" data-act="showstart" style="padding:8px 0 0">🚀 Réafficher « Bien démarrer »</button>`:""}</div></div>
   <div class="card">${acc}</div>
   <div class="card"><div class="label">⚡ Apple Pay → Pécule (iPhone)</div>
@@ -2265,7 +2268,7 @@ const TUTO=[
 ];
 /* tutoriel : étapes + personnalisation obligatoire à la fin ; pas de bouton « passer » */
 function tutoLook(){
-  const tp=themePref(),walls=["house2","iris","vagues","liquide",...Object.keys(WALLS).filter(k=>!["liquide","iris","vagues","house2"].includes(k))];
+  const tp=themePref(),walls=["verre","house2","iris","vagues","liquide",...Object.keys(WALLS).filter(k=>!["liquide","iris","vagues","house2","verre"].includes(k))];
   return `<div style="text-align:left">
    <div class="label" style="margin:0 0 8px">Apparence</div><div class="seg" style="margin:0">${[["auto","Auto"],["light","☀️ Clair"],["dark","🌙 Sombre"]].map(x=>`<button data-act="tpick" data-k="theme" data-m="${x[0]}" class="${tp===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>
    <div class="label" style="margin:14px 0 8px">Style</div><div class="chips" style="margin:0">${STYLES.map(x=>`<button class="chip ${stylePref()===x[0]?"on":""}" data-act="tpick" data-k="style" data-m="${x[0]}">${x[1]}</button>`).join("")}</div>
@@ -2506,7 +2509,7 @@ document.addEventListener("click",async e=>{
     if(to){S.moves.push({id:uid(),p:to,a:v,c,d:pickedDate(),l:l||incOf(c).n,acc});closeSheet();commit({force:true});toast(`+${fmt(v)} · ${S.pots.find(p=>p.id===to).n}`);return}
     const k=ensureMonth(),m=S.months[k];m.inc=(m.inc||[]).concat([newRow]);
     closeSheet();commit({force:true});toast(m.auto?`+${fmt(v)} noté`:`+${fmt(v)} · reste ${fmt(leftOf(m))}`);return}
-  case"autolook":{try{localStorage.setItem("pecule:style","glass");localStorage.setItem("pecule:pal","iris");localStorage.setItem("pecule:wall","house2")}catch(x){}
+  case"autolook":{try{localStorage.setItem("pecule:style","glass");localStorage.setItem("pecule:pal","fusion");localStorage.setItem("pecule:wall","verre")}catch(x){}
     applyStyle();applyPal();applyTheme();applyWall();render(true);toast("Réglages auto ✅");return}
   case"style":return setStyle(b.dataset.m);
   case"wall":return setWall(b.dataset.m);
