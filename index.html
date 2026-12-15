@@ -733,6 +733,36 @@ html:is([data-pal=chrome],[data-pal=iris],[data-pal=fusion]) .btn.ghost[data-act
   .chfab{bottom:calc(env(safe-area-inset-bottom) + 84px)!important}
 }
 @media (max-width:360px){nav.tabs button{width:42px;height:42px}}
+
+/* Fonds d'écran : 3 lignes qui défilent à l'horizontale */
+.wallslide{display:grid!important;grid-auto-flow:column;grid-template-rows:repeat(3,auto);grid-auto-columns:max-content;gap:8px!important;
+  overflow-x:auto;overflow-y:hidden;padding:2px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 28px),transparent)}
+.wallslide>*{scroll-snap-align:start;margin:0!important}
+.wallslide::-webkit-scrollbar{height:6px}.wallslide::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--text) 25%,transparent);border-radius:9px}
+.wallslide::-webkit-scrollbar-track{background:transparent}
+/* Aperçu en grand : la fenêtre s'efface, on voit l'appli avec le fond et la couleur choisis */
+#peekbar{display:none}
+body.peek #sheetBg{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none}
+body.peek #sheet{opacity:0;transform:translateY(30px);pointer-events:none}
+#sheet{transition:opacity .3s ease,transform .3s ease}
+body.peek #peekbar{display:flex;position:fixed;inset:0;z-index:200;align-items:flex-end;justify-content:center;padding:0 16px calc(env(safe-area-inset-bottom) + 96px);cursor:pointer}
+body.peek #peekbar{cursor:default}
+body.peek #peekbar .btn{width:auto;box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;transform:translateY(14px);animation:peekin .45s cubic-bezier(.22,1,.36,1) 1s forwards;pointer-events:none}
+@keyframes peekin{to{opacity:1;transform:none;pointer-events:auto}}
+
+/* Statistiques du patrimoine */
+.wsk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
+.wsk>div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+.wsk span{display:block;font-size:12px;color:var(--muted)}.wsk b{display:block;font-size:16px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.wbars{display:flex;align-items:flex-end;gap:6px;height:190px;margin:18px 0 8px;padding-top:18px}
+.wb{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.wb i{display:block;width:100%;max-width:46px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--g1),color-mix(in srgb,var(--g1) 35%,transparent));transition:height .4s cubic-bezier(.22,1,.36,1)}
+.wb.cur i{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 45%,transparent));box-shadow:0 0 0 1.5px var(--accent)}
+.wb span{font-size:11px;color:var(--muted);white-space:nowrap}.wb.cur span{color:var(--text);font-weight:700}
+.wb em{font-style:normal;font-size:10.5px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wtab{max-height:280px;overflow-y:auto;margin-top:8px}
+@media (max-width:899px){.wsk{grid-template-columns:1fr 1fr}.wsk b{white-space:normal;font-size:15px}.wb em{display:none}.wb span{font-size:10px}.wbars{height:150px;gap:4px}.wstats.many .wb:nth-child(even):not(.cur) span{visibility:hidden}}
 </style>
 </head>
 <body>
@@ -1897,6 +1927,58 @@ function wealth(){
 }
 function snapWealth(){const d=new Date().toISOString().slice(0,10),v=Math.round(wealth().net),h=S.wealthHist,l=h[h.length-1];
   if(l&&l.d===d)l.v=v;else h.push({d,v});if(h.length>800)h.splice(0,h.length-800)}
+/* ===== Statistiques du patrimoine par période =====
+   Valeur en fin de période : relevé réel (historique quotidien) si disponible,
+   sinon reconstitution = patrimoine actuel − (entrées − dépenses) notées depuis. */
+function wealthAt(dISO){
+  const h=S.wealthHist,snap=h.filter(x=>x.d<=dISO).pop();
+  if(snap)return{v:snap.v,est:false};
+  const after=e=>e.d.slice(0,10)>dISO;
+  const net=sum(rows("inc").filter(after),e=>num(e.a))-sum(rows("exp").filter(after),e=>num(e.a));
+  const ref=h.length?h[0]:{d:dayStr(0),v:Math.round(wealth().net)};
+  const netRef=sum(rows("inc").filter(e=>e.d.slice(0,10)>dISO&&e.d.slice(0,10)<=ref.d),e=>num(e.a))-sum(rows("exp").filter(e=>e.d.slice(0,10)>dISO&&e.d.slice(0,10)<=ref.d),e=>num(e.a));
+  return{v:Math.round(ref.v-netRef),est:true};
+}
+function wealthPeriods(g){
+  const now=new Date(),out=[],N=g==="m"?12:g==="q"?8:5;
+  for(let i=N-1;i>=0;i--){
+    let s,e,lab;
+    if(g==="m"){s=new Date(now.getFullYear(),now.getMonth()-i,1);e=new Date(s.getFullYear(),s.getMonth()+1,0);lab=s.toLocaleDateString("fr-FR",{month:"short"})+(s.getMonth()===0||i===N-1?" "+String(s.getFullYear()).slice(2):"")}
+    else if(g==="q"){const q0=Math.floor(now.getMonth()/3)-i;s=new Date(now.getFullYear(),q0*3,1);e=new Date(s.getFullYear(),s.getMonth()+3,0);lab="T"+(Math.floor(s.getMonth()/3)+1)+" "+String(s.getFullYear()).slice(2)}
+    else{s=new Date(now.getFullYear()-i,0,1);e=new Date(s.getFullYear(),11,31);lab=String(s.getFullYear())}
+    const cur=i===0,end=cur?dayStr(0):isoDay(e),start=isoDay(new Date(s.getTime()-864e5));
+    const ve=cur?{v:Math.round(wealth().net),est:false}:wealthAt(end),vs=wealthAt(start);
+    out.push({lab,cur,end,v:ve.v,d:ve.v-vs.v,pct:vs.v?(ve.v-vs.v)/Math.abs(vs.v)*100:null,est:ve.est||vs.est});
+  }
+  /* on ne garde que les périodes où Pécule a des données */
+  const dates=rows("inc").concat(rows("exp")).map(e=>e.d.slice(0,10)).concat(S.wealthHist.map(x=>x.d)).sort();
+  const first=dates[0]||dayStr(0);
+  const kept=out.filter(p=>p.cur||p.end>=first);
+  return kept.length?kept:out.slice(-1);
+}
+function wealthStatsCard(){
+  const g=UI.wg||"m",P=wealthPeriods(g),noun={m:"mois",q:"trimestre",y:"année"}[g];
+  const max=Math.max(1,...P.map(p=>Math.abs(p.v))),mxd=Math.max(1,...P.map(p=>Math.abs(p.d)));
+  const pos=P.filter(p=>p.d>0).length,avg=sum(P,p=>p.d)/P.length,best=P.reduce((a,b)=>b.d>a.d?b:a,P[0]),worst=P.reduce((a,b)=>b.d<a.d?b:a,P[0]);
+  const first=P[0],last=P[P.length-1],tot=last.v-first.v+first.d;
+  const pc=v=>v==null?"":(v>=0?"+":"")+v.toLocaleString("fr-FR",{maximumFractionDigits:1})+" %";
+  const many=P.length>8;
+  return `<div class="card wstats${many?" many":""}" style="margin-top:16px"><div class="ch"><div><h3 class="ct">Évolution du patrimoine</h3><div class="cs">Valeur en fin de ${noun} et variation par rapport à la période d'avant</div></div>
+   <div class="mseg" style="margin:0">${[["m","Mois"],["q","Trimestre"],["y","Année"]].map(([k,l])=>`<button data-act="wg" data-m="${k}" class="${g===k?"on":""}">${l}</button>`).join("")}</div></div>
+   <div class="wsk">
+    <div><span>Sur la période</span><b class="${tot>=0?"pos":"neg"}">${tot>=0?"+":"−"}${fmt(Math.abs(tot))}</b></div>
+    <div><span>Moyenne par ${noun}</span><b class="${avg>=0?"pos":"neg"}">${avg>=0?"+":"−"}${fmt(Math.abs(avg))}</b></div>
+    <div><span>${noun==="année"?"Années":g==="q"?"Trimestres":"Mois"} en hausse</span><b>${pos} / ${P.length}</b></div>
+    <div><span>Meilleur${noun==="année"?"e":""} ${noun}</span><b class="pos">${esc(best.lab)} · ${best.d>=0?"+":"−"}${fmt(Math.abs(best.d))}</b></div>
+   </div>
+   <div class="wbars">${P.map(p=>`<div class="wb ${p.cur?"cur":""}" title="${esc(p.lab)} : ${fmt(p.v)} (${p.d>=0?"+":"−"}${fmt(Math.abs(p.d))})">
+     <em class="${p.d>=0?"pos":"neg"}">${p.d>=0?"+":"−"}${fmt(Math.abs(p.d)).replace(/,00/,"")}</em>
+     <i style="height:${Math.max(3,Math.abs(p.v)/max*100)}%;${p.v<0?"background:var(--danger)":""}${p.est?";opacity:.55":""}"></i><span>${esc(p.lab)}</span></div>`).join("")}</div>
+   <div class="list wtab">${P.slice().reverse().map(p=>`<div class="it"><div class="grow"><b>${esc(p.lab)}${p.cur?" · en cours":""}</b><span>${fmt(p.v)}${p.est?" · estimé":""}</span></div>
+     <div style="text-align:right"><div class="amt ${p.d>=0?"pos":"neg"}">${p.d>=0?"+":"−"}${fmt(Math.abs(p.d))}</div><span class="small muted">${pc(p.pct)}</span></div></div>`).join("")}</div>
+   ${P.some(p=>p.est)?`<div class="tip" style="margin-top:8px">Les valeurs « estimé » (barres plus pâles) sont reconstituées à partir de tes entrées et dépenses notées : Pécule n'enregistre ton patrimoine jour par jour que depuis que tu l'utilises.</div>`:""}
+  </div>`;
+}
 function vWealth(){
   const w=wealth(),h=S.wealthHist,liq=liquidity();
   let dl="";if(h.length>=2){const ref=new Date(Date.now()-30*864e5).toISOString().slice(0,10),old=(h.filter(x=>x.d<=ref).pop()||h[0]).v,dd=h[h.length-1].v-old;
@@ -1944,6 +2026,7 @@ function vWealth(){
     ${h.length>=2?lineChart([{v:h.slice(-180).map(x=>x.v),col:"var(--accent)",fill:1}],Math.min(h.length,180),1):`<div class="tip">La courbe de ton patrimoine se dessine au fil des jours.</div>`}</div>
    <div class="card"><div class="label" style="margin-bottom:10px">Répartition de ce que tu possèdes</div>${stack}</div>
   </div>
+  ${wealthStatsCard()}
   ${accCard}`;
 }
 const ACT=[["banque","🏦","Banque"],["livret","💰","Livret / épargne"],["especes","💵","Espèces"],["autre","⋯","Autre"]];
@@ -1969,13 +2052,12 @@ function sheetAccount(id){
    <div class="chips" id="ac_t">${ACT.map(c=>`<button class="chip ${c[0]===(a.t||"banque")?"on":""}" data-t="${c[0]}">${c[1]} ${c[2]}</button>`).join("")}</div>
    <div class="field"><label>Nom</label><input id="ac_n" value="${esc(a.n)}" maxlength="30" placeholder="Ex. Banque 1, Boursorama, Livret A, Espèces…" ${id?"":"autofocus"}></div>
    <div class="field"><label>Combien il y a dessus aujourd'hui (€)</label><input id="ac_a" class="bigin" inputmode="decimal" value="${esc(a.a)}" placeholder="0 €"></div>
-   <div class="field" id="ac_rw" style="${(a.t||"banque")==="livret"?"":"display:none"}"><label>Taux d'intérêt annuel (%) <span class="muted" style="font-weight:500">· laisse vide pour le taux automatique</span></label><input id="ac_r" inputmode="decimal" value="${esc(a.r||"")}" placeholder="Auto : Livret A, LDDS, LEP, Livret Jeune, CEL reconnus au nom"></div>
    <div class="tip" style="margin:-4px 0 12px">Ensuite, choisis ce compte quand tu notes une dépense ou une entrée : le solde se met à jour tout seul. Tu peux corriger le solde ici à tout moment.</div>
    <button class="btn" data-act="saveacc" data-id="${esc(id||"")}">Enregistrer</button>
    ${id?`<button class="btn danger" style="margin-top:10px" data-act="delacc" data-id="${esc(id)}">Supprimer ce compte</button>`:""}
    ${mv.length?`<div class="sec">Derniers mouvements</div><div class="list">${mv.map(e=>`<div class="it"><div class="emo">${e.k==="inc"?incOf(e.c).e:catOf(e.c).e}</div><div class="grow"><b>${esc(e.l||(e.k==="inc"?incOf(e.c).n:catOf(e.c).n))}</b><span>${new Date(e.d).toLocaleDateString("fr-FR")}</span></div><div class="amt ${e.k==="inc"?"pos":"neg"}">${e.k==="inc"?"+":"−"}${fmt(e.a)}</div></div>`).join("")}</div>`:""}`);
   sh.dataset.t=a.t||"banque";
-  $("#ac_t").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;sh.dataset.t=b.dataset.t;sh.querySelectorAll("#ac_t .chip").forEach(x=>x.classList.toggle("on",x===b));$("#ac_rw").style.display=b.dataset.t==="livret"?"":"none"});
+  $("#ac_t").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;sh.dataset.t=b.dataset.t;sh.querySelectorAll("#ac_t .chip").forEach(x=>x.classList.toggle("on",x===b))});
 }
 function sheetFixWealth(){
   const w=wealth(),A=S.settings.accounts,log=(S.adjLog||[]).slice(-5).reverse();
@@ -2041,7 +2123,7 @@ function vMe(){
    <div class="tip" style="margin-top:6px">Auto remet Liquid glass, la couleur Verre en fusion et le fond Verre en fusion.</div>
    <div class="label" style="margin:14px 0 8px">Style</div><div class="chips" style="margin:0">${STYLES.map(x=>`<button class="chip ${stylePref()===x[0]?"on":""}" data-act="style" data-m="${x[0]}">${x[1]}</button>`).join("")}</div>
    <div class="label" style="margin:14px 0 8px">Couleur · froides → chaudes</div><div class="pals">${PALS.map(x=>`<button class="pal ${palPref()===x[0]?"on":""}" data-act="pal" data-m="${x[0]}" style="background:${x[2]}" aria-label="${x[1]}" title="${x[1]}"></button>`).join("")}</div>
-   <div class="label" style="margin:14px 0 8px">Fond d'écran <span class="muted" style="font-weight:500">(avec le style Liquid glass)</span></div><div class="chips wallchips" style="margin:0">${["verre","house2","iris","vagues","liquide",...Object.keys(WALLS).filter(k=>!["liquide","iris","vagues","house2","verre"].includes(k))].map(x=>`<button class="chip ${wallPref()===x?"on":""}" data-act="wall" data-m="${x}"><span class="sw" style="background-image:${(WALLS[x].mini?`url(${WALLS[x].mini})`:wallSvg(x)).replace(/"/g,"&quot;")}"></span>${WALLS[x].n}</button>`).join("")}<label class="chip ${wallPref()==="photo"?"on":""}">🖼️ Ma photo<input type="file" accept="image/*" id="wallf"></label><button class="chip ${wallPref()==="none"?"on":""}" data-act="wall" data-m="none">Aucun</button></div>
+   <div class="label" style="margin:14px 0 8px">Fond d'écran <span class="muted" style="font-weight:500">(avec le style Liquid glass)</span></div><div class="chips wallchips wallslide" style="margin:0">${["verre","house2","iris","vagues","liquide",...Object.keys(WALLS).filter(k=>!["liquide","iris","vagues","house2","verre"].includes(k))].map(x=>`<button class="chip ${wallPref()===x?"on":""}" data-act="wall" data-m="${x}"><span class="sw" style="background-image:${(WALLS[x].mini?`url(${WALLS[x].mini})`:wallSvg(x)).replace(/"/g,"&quot;")}"></span>${WALLS[x].n}</button>`).join("")}<label class="chip ${wallPref()==="photo"?"on":""}">🖼️ Ma photo<input type="file" accept="image/*" id="wallf"></label><button class="chip ${wallPref()==="none"?"on":""}" data-act="wall" data-m="none">Aucun</button></div>
    <div class="row" style="justify-content:flex-start;gap:4px;flex-wrap:wrap;padding-top:8px"><button class="link" data-act="tuto" data-i="0" style="padding:8px 10px 0 0">▶︎ Revoir le tutoriel</button><a class="link" href="confidentialite.html" target="_blank" style="padding:8px 10px 0 0;text-decoration:none">🔒 Confidentialité</a>${S.hideStart?`<button class="link" data-act="showstart" style="padding:8px 0 0">🚀 Réafficher « Bien démarrer »</button>`:""}</div></div>
   <div class="card">${acc}</div>
   <div class="card"><div class="label">⚡ Apple Pay → Pécule (iPhone)</div>
@@ -2071,6 +2153,7 @@ function openSheet(html,full){
   const i=sh.querySelector("[autofocus]");if(i)i.focus({preventScroll:true});
 }
 function closeSheet(){
+  document.body.classList.remove("peek");
   if(UI.player){UI.player.stop();UI.player=null}
   if(UI.rec){try{UI.rec.abort()}catch(e){}UI.rec=null}
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
@@ -2273,8 +2356,9 @@ function tutoLook(){
    <div class="label" style="margin:0 0 8px">Apparence</div><div class="seg" style="margin:0">${[["auto","Auto"],["light","☀️ Clair"],["dark","🌙 Sombre"]].map(x=>`<button data-act="tpick" data-k="theme" data-m="${x[0]}" class="${tp===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>
    <div class="label" style="margin:14px 0 8px">Style</div><div class="chips" style="margin:0">${STYLES.map(x=>`<button class="chip ${stylePref()===x[0]?"on":""}" data-act="tpick" data-k="style" data-m="${x[0]}">${x[1]}</button>`).join("")}</div>
    <div class="label" style="margin:14px 0 8px">Couleur</div><div class="pals">${PALS.map(x=>`<button class="pal ${palPref()===x[0]?"on":""}" data-act="tpick" data-k="pal" data-m="${x[0]}" style="background:${x[2]}" aria-label="${x[1]}" title="${x[1]}"></button>`).join("")}</div>
-   <div class="label" style="margin:14px 0 8px">Fond d'écran</div><div class="chips wallchips" style="margin:0">${walls.map(x=>`<button class="chip ${wallPref()===x?"on":""}" data-act="tpick" data-k="wall" data-m="${x}"><span class="sw" style="background-image:${(WALLS[x].mini?`url(${WALLS[x].mini})`:wallSvg(x)).replace(/"/g,"&quot;")}"></span>${WALLS[x].n}</button>`).join("")}<button class="chip ${wallPref()==="none"?"on":""}" data-act="tpick" data-k="wall" data-m="none">Aucun</button></div>
-   <div class="tip" style="margin-top:10px">Tu pourras tout changer plus tard dans Profil.</div></div>`;
+   <div class="label" style="margin:14px 0 8px">Fond d'écran</div><div class="chips wallchips wallslide" style="margin:0">${walls.map(x=>`<button class="chip ${wallPref()===x?"on":""}" data-act="tpick" data-k="wall" data-m="${x}"><span class="sw" style="background-image:${(WALLS[x].mini?`url(${WALLS[x].mini})`:wallSvg(x)).replace(/"/g,"&quot;")}"></span>${WALLS[x].n}</button>`).join("")}<button class="chip ${wallPref()==="none"?"on":""}" data-act="tpick" data-k="wall" data-m="none">Aucun</button></div>
+   <button class="btn sm ghost" data-act="peek" style="margin-top:14px;width:100%">👁 Voir l'aperçu en grand</button>
+   <div class="tip" style="margin-top:10px">Tes choix s'appliquent tout de suite. Tu pourras tout changer plus tard dans Profil.</div></div>`;
 }
 function sheetTuto(i,forced){
   if(forced!==undefined)UI.tutoForced=forced;
@@ -2443,7 +2527,11 @@ document.addEventListener("click",async e=>{
     UI.authMode=b.dataset.m;UI.authOpen=true;return render(true)}
   case"wguest":{enterApp(true);return}
   case"tuto":return sheetTuto(+b.dataset.i||0,b.dataset.i===undefined||b.dataset.i==="0"?false:undefined);
-  case"tpick":{const k=b.dataset.k,m=b.dataset.m;if(k==="theme")setTheme(m);else if(k==="style")setStyle(m);else if(k==="pal")setPal(m);else setWall(m);return sheetTuto(TUTO.length)}
+  case"tpick":{const k=b.dataset.k,m=b.dataset.m,ws=sh.querySelector(".wallslide"),sl=ws?ws.scrollLeft:0,st=sh.scrollTop;
+    if(k==="theme")setTheme(m);else if(k==="style")setStyle(m);else if(k==="pal")setPal(m);else setWall(m);
+    sheetTuto(TUTO.length);const w2=sh.querySelector(".wallslide");if(w2)w2.scrollLeft=sl;sh.scrollTop=st;return}
+  case"peek":{document.body.classList.add("peek");let pb=$("#peekbar");if(!pb){pb=document.createElement("div");pb.id="peekbar";pb.innerHTML=`<button class="btn sm">← Revenir à la personnalisation</button>`;document.body.appendChild(pb);
+      pb.querySelector(".btn").addEventListener("click",()=>document.body.classList.remove("peek"))}return}
   case"tutoend":UI.lockSheet=false;UI.tutoForced=false;return closeSheet();
   case"forgot":{const em=$("#a_email").value.trim();if(!em){$("#authmsg").textContent="Entre ton e-mail d'abord.";return}
     try{const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});if(error)throw error;$("#authmsg").textContent="📩 E-mail envoyé pour réinitialiser ton mot de passe."}catch(x){$("#authmsg").textContent=authErr(x)}return}
@@ -2526,7 +2614,6 @@ document.addEventListener("click",async e=>{
   case"editacc":return sheetAccount(id);
   case"saveacc":{const n=$("#ac_n").value.trim();if(!n){toast("Donne un nom au compte");return}
     const data={n,a:Math.round(num($("#ac_a").value)*100)/100,t:sh.dataset.t||"banque"};
-    if(data.t==="livret"){const r=num($("#ac_r").value);if(r<0||r>30){toast("Taux entre 0 et 30 %");return}data.r=r||0}
     if(id)Object.assign(accOf(id),data);else{const na=Object.assign({id:uid()},data);S.settings.accounts.push(na);if(!S.lastAcc)S.lastAcc=na.id}
     closeSheet();commit({force:true});toast("Compte enregistré ✅");return}
   case"delacc":{if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Appuie encore pour confirmer";return}
@@ -2545,6 +2632,7 @@ document.addEventListener("click",async e=>{
   case"lmore":UI.lmax=(UI.lmax||60)+100;return render(true);
   case"hgran":UI.hg=b.dataset.m;return render(true);
   case"hmet":UI.hm=b.dataset.m;return render(true);
+  case"wg":UI.wg=b.dataset.m;return render(true);
   case"pal":return setPal(b.dataset.m);
   case"showstart":S.hideStart=false;UI.tab="home";commit({force:true});window.scrollTo(0,0);return;
   case"theme":return setTheme(b.dataset.m||(document.documentElement.dataset.theme==="dark"?"light":"dark"));
