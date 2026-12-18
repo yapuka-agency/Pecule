@@ -422,12 +422,15 @@ html[data-style=glass]:not([data-wall=none]) .ob{color:var(--text)}
 .stleg i{width:10px;height:10px;border-radius:3px;display:inline-block}
 @media (max-width:899px){nav.tabs button{min-width:0;flex:1;padding:4px 2px;font-size:10px}}
 
+.accflow{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin-bottom:6px}.accflow>.acc{flex:0 0 200px}.accflow>.card.acc{margin:23.5px 0 9.5px;align-self:stretch}
+.accbox{position:relative;display:flex;flex-wrap:wrap;gap:10px;padding:22px 8px 8px;border:1.5px solid color-mix(in srgb,var(--text) 22%,transparent);border-radius:26px}.accbox .acc{flex:0 0 200px}
+.accbl{position:absolute;top:4px;left:0;right:0;text-align:center;font-size:11.5px;font-weight:700;opacity:.75}
 .accgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:6px}
-.accgrid .card{margin:0;border:1px solid var(--glass-b);cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:118px}
-.accgrid .emo{width:36px;height:36px;font-size:18px}
-.accgrid .an{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.accgrid .av2{font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.accgrid .add{align-items:center;justify-content:center;color:var(--muted);font-weight:700;border:2px dashed var(--line);background:transparent;box-shadow:none}
+.accgrid .card,.accflow .card{margin:0;border:1px solid var(--glass-b);cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:118px}
+.accgrid .emo,.accflow .emo{width:36px;height:36px;font-size:18px}
+.accgrid .an,.accflow .an{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.accgrid .av2,.accflow .av2{font-size:24px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.accgrid .add,.accflow .add{align-items:center;justify-content:center;color:var(--muted);font-weight:700;border:2px dashed var(--line);background:transparent;box-shadow:none}
 
 .it.ed{cursor:pointer;border-radius:12px;transition:background .15s}.it.ed:hover{background:var(--card2)}
 
@@ -561,9 +564,10 @@ html[data-style=glass]:not([data-wall=none]) .ob{color:var(--text)}
   .bcol .bv{font-size:11px}
   .avg span{right:auto;left:0}
   .accgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .accgrid .av2{font-size:20px}
-  .accgrid .row .small{display:none}
-  .accgrid .add{text-align:center}
+  .accflow{gap:10px}.accflow>.acc,.accbox .acc{flex:0 0 calc(50% - 5px);min-width:0}.accflow>.card.acc{margin:0}.accbox{flex:0 0 100%;gap:8px}.accbox .acc{flex-basis:calc(50% - 4px)}
+  .accgrid .av2,.accflow .av2{font-size:20px}
+  .accgrid .row .small,.accflow .row .small{display:none}
+  .accgrid .add,.accflow .add{text-align:center}
   .perbar .pnav b{min-width:0;font-size:16px}
   .kside{margin-left:0;text-align:left;width:100%}
   .it .x{width:40px;height:40px}
@@ -2019,8 +2023,8 @@ function vWealth(){
   const row=a=>{const c=wCat(a.c,a.debt);return `<div class="it" data-act="editasset" data-id="${esc(a.id)}" style="cursor:pointer"><div class="emo">${c.e}</div><div class="grow"><b>${esc(a.n||c.n)}</b><span>${esc(c.n)}${a.note?" · "+esc(a.note):""}</span></div><div class="amt ${a.debt?"neg":""}">${a.debt?"−":""}${fmt(a.a)}</div></div>`};
   const AC=S.settings.accounts;
   const liqRowW=`<div class="it"><div class="emo">💧</div><div class="grow"><b>${AC.length?"Mes comptes":"Liquidités (estim.)"}</b><span>${AC.length?AC.length+" compte"+(AC.length>1?"s":"")+" · détail juste au-dessus":"Reste du mois + pots · ajoute tes comptes pour un vrai suivi"}</span></div><div class="amt">${fmt(w.liq)}</div></div>`;
-  const accCard=`<div class="sec">Mes comptes · ${fmt(sum(AC,a=>a.a))} <a data-act="newacc">＋ Ajouter un compte</a></div>
-   ${AC.length?`<div class="accgrid">${AC.map(a=>{const t=accType(a.t);return `<div class="card acc" data-act="editacc" data-id="${esc(a.id)}"><div class="row"><span class="emo">${t.e}</span><span class="small muted">${esc(t.n)}</span></div><b class="an">${esc(a.n)}</b><div class="av2 ${num(a.a)<0?"neg":""}">${fmt(a.a)}</div></div>`}).join("")}<div class="card acc add" data-act="newacc">＋ Nouveau compte</div></div>`
+  const accCard=`<div class="sec">Mes comptes · ${fmt(sum(AC,a=>a.a))} <span style="white-space:nowrap">${AC.length>1?`<a data-act="transfer" style="margin-right:14px">⇄ Transférer</a>`:""}<a data-act="newacc">＋ Ajouter</a></span></div>
+   ${AC.length?accGroups(AC)
    :`<div class="card empty">Crée tous les endroits où tu as de l'argent : Banque 1, Banque 2, Livret A, espèces…<br>Indique combien il y a dessus aujourd'hui : chaque dépense et chaque entrée mettra le solde à jour.<br><button class="btn sm" data-act="newacc" style="margin-top:12px">＋ Ajouter un compte</button></div>`}`;
   return header("Patrimoine","Ce que tu possèdes, moins ce que tu dois.")+`
   <div class="two">
@@ -2030,8 +2034,8 @@ function vWealth(){
     ${h.length>=2?lineChart([{v:h.slice(-180).map(x=>x.v),col:"var(--accent)",fill:1}],Math.min(h.length,180),1):`<div class="tip">La courbe de ton patrimoine se dessine au fil des jours.</div>`}</div>
    <div class="card"><div class="label" style="margin-bottom:10px">Répartition de ce que tu possèdes</div>${stack}</div>
   </div>
-  ${wealthStatsCard()}
-  ${accCard}`;
+  ${accCard}
+  ${wealthStatsCard()}`;
 }
 const ACT=[["banque","🏦","Banque"],["livret","💰","Livret / épargne"],["especes","💵","Espèces"],["autre","⋯","Autre"]];
 const accType=t=>{const c=ACT.find(x=>x[0]===t)||ACT[0];return{id:c[0],e:c[1],n:c[2]}};
@@ -2049,19 +2053,43 @@ function livretOf(a){return LIVRETS.find(l=>l.re.test(a.n||""))||null}
 function tauxOf(a){if(num(a.r))return{r:num(a.r),auto:false};const l=livretOf(a);return l&&l.r?{r:l.r,auto:true,l}:{r:0,auto:false,l}}
 /* intérêts déjà acquis cette année (règle des quinzaines, solde supposé stable) */
 function quinzainesFaites(){const d=new Date();return d.getMonth()*2+(d.getDate()>15?1:0)}
-function sheetAccount(id){
-  const a=id?accOf(id):{n:"",a:"",t:"banque"};if(!a)return;
+function sheetAccount(id,pre){
+  const a=Object.assign({},id?accOf(id):{n:"",a:"",t:"banque"},pre);if(!id&&!pre)UI.accDraft=null;if(!a.n&&id)return;
+  const BK=S.settings.accounts.filter(x=>x.t==="banque");
   const mv=id?rows("exp").concat(rows("inc")).filter(e=>e.acc===id||(e.split||[]).some(p=>p.acc===id)).sort((x,y)=>y.d.localeCompare(x.d)).slice(0,6):[];
   openSheet(`<h2>${id?"Modifier le compte":"Nouveau compte"}</h2>
    <div class="chips" id="ac_t">${ACT.map(c=>`<button class="chip ${c[0]===(a.t||"banque")?"on":""}" data-t="${c[0]}">${c[1]} ${c[2]}</button>`).join("")}</div>
    <div class="field"><label>Nom</label><input id="ac_n" value="${esc(a.n)}" maxlength="30" placeholder="Ex. Banque 1, Boursorama, Livret A, Espèces…" ${id?"":"autofocus"}></div>
-   <div class="field"><label>Combien il y a dessus aujourd'hui (€)</label><input id="ac_a" class="bigin" inputmode="decimal" value="${esc(a.a)}" placeholder="0 €"></div>
+   <div class="field" id="ac_bkf"><label>Dans quelle banque ?</label><div class="chips" id="ac_bk" style="margin:0">${BK.map(x=>`<button class="chip ${a.bk===x.id?"on":""}" data-bk="${esc(x.id)}">🏦 ${esc(x.n)}</button>`).join("")}<button class="chip" data-act="addbank">＋ Ajouter une banque</button></div></div>
+   <div class="field"><label id="ac_al"></label><input id="ac_a" class="bigin" inputmode="decimal" value="${esc(a.a)}" placeholder="0 €"></div>
    <div class="tip" style="margin:-4px 0 12px">Ensuite, choisis ce compte quand tu notes une dépense ou une entrée : le solde se met à jour tout seul. Tu peux corriger le solde ici à tout moment.</div>
    <button class="btn" data-act="saveacc" data-id="${esc(id||"")}">Enregistrer</button>
    ${id?`<button class="btn danger" style="margin-top:10px" data-act="delacc" data-id="${esc(id)}">Supprimer ce compte</button>`:""}
    ${mv.length?`<div class="sec">Derniers mouvements</div><div class="list">${mv.map(e=>`<div class="it"><div class="emo">${e.k==="inc"?incOf(e.c).e:catOf(e.c).e}</div><div class="grow"><b>${esc(e.l||(e.k==="inc"?incOf(e.c).n:catOf(e.c).n))}</b><span>${new Date(e.d).toLocaleDateString("fr-FR")}</span></div><div class="amt ${e.k==="inc"?"pos":"neg"}">${e.k==="inc"?"+":"−"}${fmt(e.a)}</div></div>`).join("")}</div>`:""}`);
-  sh.dataset.t=a.t||"banque";
-  $("#ac_t").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;sh.dataset.t=b.dataset.t;sh.querySelectorAll("#ac_t .chip").forEach(x=>x.classList.toggle("on",x===b))});
+  const bkf=()=>{$("#ac_bkf").style.display=sh.dataset.t==="livret"?"":"none";$("#ac_al").textContent=sh.dataset.t==="banque"?"Combien il y a sur le compte courant, hors épargne (€)":"Combien il y a dessus aujourd'hui (€)"};
+  sh.dataset.t=a.t||"banque";sh.dataset.bk=BK.some(x=>x.id===a.bk)?a.bk:"";bkf();
+  $("#ac_bk").addEventListener("click",e=>{const b=e.target.closest("[data-bk]");if(!b)return;sh.dataset.bk=sh.dataset.bk===b.dataset.bk?"":b.dataset.bk;sh.querySelectorAll("#ac_bk [data-bk]").forEach(x=>x.classList.toggle("on",x.dataset.bk===sh.dataset.bk))});
+  $("#ac_t").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;sh.dataset.t=b.dataset.t;sh.querySelectorAll("#ac_t .chip").forEach(x=>x.classList.toggle("on",x===b));bkf()});
+}
+/* comptes regroupés par banque : le compte Banque + les livrets rattachés ; le reste dans « Autres comptes » */
+function accGroups(AC){
+  const card=(a,inBank)=>{const t=accType(a.t);return `<div class="card acc" data-act="editacc" data-id="${esc(a.id)}"><div class="row"><span class="emo">${t.e}</span><span class="small muted">${inBank&&a.t==="banque"?"Compte courant":esc(t.n)}</span></div><b class="an">${esc(a.n)}</b><div class="av2 ${num(a.a)<0?"neg":""}">${fmt(a.a)}</div></div>`};
+  const banks=AC.filter(a=>a.t==="banque"),linked=a=>a.t==="livret"&&banks.some(b=>b.id===a.bk);
+  const add=`<div class="card acc add" data-act="newacc">＋ Nouveau compte</div>`;
+  if(!AC.some(linked))return `<div class="accgrid">${AC.map(a=>card(a)).join("")}${add}</div>`;
+  /* banque avec livrets = petit cadre ; le reste en cartes seules, dans le même flux */
+  return `<div class="accflow">${AC.filter(a=>!linked(a)).map(a=>{const kids=a.t==="banque"?AC.filter(x=>linked(x)&&x.bk===a.id):[];
+    return kids.length?`<div class="accbox"><div class="accbl">${esc(a.n)} · ${fmt(sum([a,...kids],x=>x.a))}</div>${[a,...kids].map(x=>card(x,1)).join("")}</div>`:card(a)}).join("")}${add}</div>`;
+}
+function sheetTransfer(){
+  const AC=S.settings.accounts,opt=sel=>AC.map(a=>`<option value="${esc(a.id)}" ${a.id===sel?"selected":""}>${esc(a.n)} · ${fmt(a.a)}</option>`).join("");
+  const from=(AC.find(a=>a.t==="livret")||AC[0]).id,to=(AC.find(a=>a.id!==from&&a.t==="banque")||AC.find(a=>a.id!==from)).id;
+  openSheet(`<h2>Transférer</h2>
+   <div class="field"><label>Depuis</label><select id="tr_from">${opt(from)}</select></div>
+   <div class="field"><label>Vers</label><select id="tr_to">${opt(to)}</select></div>
+   <div class="field"><label>Montant (€)</label><input id="tr_a" class="bigin" inputmode="decimal" placeholder="0 €" autofocus></div>
+   <div class="tip" style="margin:-4px 0 12px">Ton patrimoine ne change pas : l'argent passe juste d'un compte à l'autre.</div>
+   <button class="btn" data-act="dotransfer">Transférer</button>`);
 }
 function sheetFixWealth(){
   const w=wealth(),A=S.settings.accounts,log=(S.adjLog||[]).slice(-5).reverse();
@@ -2619,9 +2647,20 @@ document.addEventListener("click",async e=>{
   case"newacc":return sheetAccount(null);
   case"editacc":return sheetAccount(id);
   case"saveacc":{const n=$("#ac_n").value.trim();if(!n){toast("Donne un nom au compte");return}
-    const data={n,a:Math.round(num($("#ac_a").value)*100)/100,t:sh.dataset.t||"banque"};
-    if(id)Object.assign(accOf(id),data);else{const na=Object.assign({id:uid()},data);S.settings.accounts.push(na);if(!S.lastAcc)S.lastAcc=na.id}
-    closeSheet();commit({force:true});toast("Compte enregistré ✅");return}
+    const t=sh.dataset.t||"banque",data={n,a:Math.round(num($("#ac_a").value)*100)/100,t,bk:t==="livret"?sh.dataset.bk||"":""};
+    let nid=id;if(id)Object.assign(accOf(id),data);else{const na=Object.assign({id:uid()},data);S.settings.accounts.push(na);nid=na.id;if(!S.lastAcc)S.lastAcc=na.id}
+    commit({force:true});
+    const dr=UI.accDraft;UI.accDraft=null;
+    if(dr&&!id&&data.t==="banque"){toast("Banque ajoutée ✅");return sheetAccount(dr.id,Object.assign(dr.v,{bk:nid}))}
+    closeSheet();toast("Compte enregistré ✅");return}
+  case"transfer":return sheetTransfer();
+  case"dotransfer":{const f=accOf($("#tr_from").value),t=accOf($("#tr_to").value),x=Math.round(num($("#tr_a").value)*100)/100;
+    if(!f||!t||f===t){toast("Choisis deux comptes différents");return}
+    if(!(x>0)){toast("Indique un montant");return}
+    f.a=Math.round((num(f.a)-x)*100)/100;t.a=Math.round((num(t.a)+x)*100)/100;
+    closeSheet();commit({force:true});toast(`${fmt(x)} transférés vers ${t.n} ✅`);return}
+  case"addbank":{UI.accDraft={id:sh.querySelector("[data-act=saveacc]").dataset.id||null,v:{n:$("#ac_n").value,a:$("#ac_a").value,t:"livret"}};
+    return sheetAccount(null,{t:"banque"})}
   case"delacc":{if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Appuie encore pour confirmer";return}
     S.settings.accounts=S.settings.accounts.filter(x=>x.id!==id);if(S.lastAcc===id)S.lastAcc="";closeSheet();commit({force:true});toast("Compte supprimé");return}
   case"newasset":return sheetAsset(null,b.dataset.debt==="1");
